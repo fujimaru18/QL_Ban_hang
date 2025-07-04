@@ -1,0 +1,22 @@
+# === Maven build output ===
+/target/
+*.class
+
+# === NetBeans-specific folders ===
+nbproject/private/
+build/
+nbbuild/
+dist/
+nbdist/
+.nb-gradle/
+
+# === System files (OS junk) ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Logs / Temp files ===
+*.log
+*.tmp
+*.bak
+*.swp
