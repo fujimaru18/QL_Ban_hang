@@ -1,9 +1,10 @@
-package view;
+package View;
 
 import java.awt.Color;
 import javax.swing.JOptionPane;
 import Controller.LoginController;
 import View.Menu;
+import Model.User;
 
 public class LoginView extends javax.swing.JFrame {
 
@@ -156,21 +157,18 @@ public class LoginView extends javax.swing.JFrame {
     private void btnLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLoginActionPerformed
         String username = txtUserName.getText().trim();
         String password = new String(txtPassword.getPassword()).trim();
-        if (username.isEmpty() || password.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Vui lòng nhập đủ thông tin", "Cảnh báo", JOptionPane.ERROR_MESSAGE);
-            return;
+
+        User user = loginCtr.login(username, password);
+        System.out.println("" + username + " " + password);
+        if (user != null) {
+            new Menu(user).setVisible(true);
+            this.dispose();
+        } else {
+            JOptionPane.showMessageDialog(null, "Sai tài khoản hoặc mật khẩu", "Lỗi", JOptionPane.ERROR_MESSAGE);
+            this.dispose();
+
         }
-        try {
-            if (loginCtr.login(username, password)) {
-                new Menu().setVisible(true);
-                this.dispose();
-            } else {
-                JOptionPane.showMessageDialog(this, "Tài khoản không tồn tại", "Lỗi", JOptionPane.ERROR_MESSAGE);
-                clearTextField();
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
+
     }//GEN-LAST:event_btnLoginActionPerformed
 
     public static void main(String args[]) {
