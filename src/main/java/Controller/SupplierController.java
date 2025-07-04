@@ -8,6 +8,7 @@ import db.DBConnection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 
 public class SupplierController {
 
@@ -33,38 +34,34 @@ public class SupplierController {
     }
 
     public boolean insert(Supplier s) {
-        String sql = "INSERT INTO suppliers VALUES (?, ?, ?, ?, ?)";
-        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, s.getId());
-            ps.setString(2, s.getName());
-            ps.setString(3, s.getPhone_number());
-            ps.setString(4, s.getAddress());
-            ps.setString(5, s.getEmail());
+        String sql = "INSERT INTO suppliers(supplierName, phone, address, email) VALUES (?, ?, ?, ?)";
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, s.getName());
+            ps.setString(2, s.getPhone_number());
+            ps.setString(3, s.getAddress());
+            ps.setString(4, s.getEmail());
 
-            return ps.executeUpdate() > 0;  // trả về true nếu thêm thành công
+            int affectedRow = ps.executeUpdate();
+            if (affectedRow == 0) {
+                System.err.println("Không có NCC nào được thêm !!!");
+                return false;
+            }
+            ResultSet rs = ps.getGeneratedKeys();
+            if (rs.next()) {
+                s.setId(rs.getInt(1));
+            }
+            return true;
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
         }
     }
 
-    public boolean isDuplicateId(String id) {
-        String sql = "SELECT COUNT(*) FROM suppliers WHERE supplierId = ?";
-        try (Connection conn = DBConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
-            ps.setString(1, id);
-            ResultSet rs = ps.executeQuery();
-            if (rs.next()) {
-                return rs.getInt(1) > 0; // Nếu số lượng > 0 tức là đã tồn tại
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-        return false;
-    }
-
     public boolean update(Supplier s) {
         String sql = "UPDATE suppliers SET supplierName = ?, phone = ?, address = ?, email = ? WHERE supplierId = ?";
+        
         try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            
             ps.setString(1, s.getName());
             ps.setString(2, s.getPhone_number());
             ps.setString(3, s.getAddress());
@@ -80,9 +77,12 @@ public class SupplierController {
 
     public boolean delete(int id) {
         String sql = "DELETE FROM suppliers WHERE supplierId = ?";
+        
         try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            
             ps.setInt(1, id);
             return ps.executeUpdate() > 0;
+            
         } catch (SQLException e) {
             e.printStackTrace();
             return false;

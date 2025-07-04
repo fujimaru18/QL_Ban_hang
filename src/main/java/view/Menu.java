@@ -1,6 +1,7 @@
 package View;
 
 import Controller.DanhMucController;
+import Model.User;
 
 import javax.swing.*;
 import java.awt.*;
@@ -20,7 +21,12 @@ public class Menu extends JFrame {
     private UserAccountView userAccountView;
     private DanhMucController danhMucController;
 
-    public Menu() {
+    // phân quyền
+    private User currentUser;
+
+    public Menu(User user) {
+
+        this.currentUser = user;
         setTitle(APP_TITLE);
         setSize(1000, 800); // tăng kích thước cho phù hợp nội dung
         setDefaultCloseOperation(EXIT_ON_CLOSE);
@@ -51,9 +57,11 @@ public class Menu extends JFrame {
         menu.add(danhMucItem);
         menu.add(sanPhamItem);
         menu.add(nhaCungCapItem);
-        menu.add(userAccountItem);
-        menuBar.add(menu);
+        if ("Admin".equalsIgnoreCase(currentUser.getRole())) {
+            menu.add(userAccountItem);
 
+        }
+        menuBar.add(menu);
         setJMenuBar(menuBar);
     }
 
@@ -87,10 +95,10 @@ public class Menu extends JFrame {
         add(mainPanel);
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            Menu frame = new Menu();
-            frame.setVisible(true);
-        });
-    }
+//    public static void main(String[] args) {
+//        SwingUtilities.invokeLater(() -> {
+//            Menu frame = new Menu();
+//            frame.setVisible(true);
+//        });
+//    }
 }

@@ -7,12 +7,12 @@ public class User {
     private String userName;
     private String password;
     private String role;
-    private int status;
+    private String status;
 
     public User() {
     }
 
-    public User(int userId, String fullName, String userName, String password, String role, int status) {
+    public User(int userId, String fullName, String userName, String password, String role, String status) {
         this.userId = userId;
         this.fullName = fullName;
         this.userName = userName;
@@ -41,7 +41,7 @@ public class User {
         return role;
     }
 
-    public int getStatus() {
+    public String getStatus() {
         return status;
     }
 
@@ -65,7 +65,7 @@ public class User {
         this.role = role;
     }
 
-    public void setStatus(int status) {
+    public void setStatus(String status) {
         this.status = status;
     }
 

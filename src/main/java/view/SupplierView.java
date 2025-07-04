@@ -27,7 +27,6 @@ public class SupplierView extends javax.swing.JPanel {
         try {
             for (Supplier s : supplierList) {
                 model.addRow(new Object[]{
-                    s.getId(),
                     s.getName(),
                     s.getPhone_number(),
                     s.getAddress(),
@@ -40,13 +39,11 @@ public class SupplierView extends javax.swing.JPanel {
     }
 
     public void clear() {
-        txtID.setText("");
         txtName.setText("");
         txtPhoneNumber.setText("");
         txtAddress.setText("");
         txtEmail.setText("");
-        txtID.setEditable(true);
-        txtID.requestFocus();
+        txtName.requestFocus();
     }
 
     @SuppressWarnings("unchecked")
@@ -57,8 +54,6 @@ public class SupplierView extends javax.swing.JPanel {
         jScrollPane1 = new javax.swing.JScrollPane();
         tblSupplier = new javax.swing.JTable();
         jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        txtID = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
@@ -83,13 +78,13 @@ public class SupplierView extends javax.swing.JPanel {
         tblSupplier.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         tblSupplier.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
             },
             new String [] {
-                "Mã NCC", "Tên NCC", "SĐT", "Địa chỉ", "Email"
+                "Tên NCC", "SĐT", "Địa chỉ", "Email"
             }
         ));
         tblSupplier.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -99,14 +94,11 @@ public class SupplierView extends javax.swing.JPanel {
         });
         jScrollPane1.setViewportView(tblSupplier);
         if (tblSupplier.getColumnModel().getColumnCount() > 0) {
-            tblSupplier.getColumnModel().getColumn(0).setPreferredWidth(30);
-            tblSupplier.getColumnModel().getColumn(1).setPreferredWidth(200);
-            tblSupplier.getColumnModel().getColumn(2).setPreferredWidth(100);
+            tblSupplier.getColumnModel().getColumn(0).setPreferredWidth(200);
+            tblSupplier.getColumnModel().getColumn(1).setPreferredWidth(100);
+            tblSupplier.getColumnModel().getColumn(2).setPreferredWidth(150);
             tblSupplier.getColumnModel().getColumn(3).setPreferredWidth(150);
-            tblSupplier.getColumnModel().getColumn(4).setPreferredWidth(150);
         }
-
-        jLabel2.setText("Mã NCC:");
 
         jLabel3.setText("Tên NCC:");
 
@@ -126,13 +118,11 @@ public class SupplierView extends javax.swing.JPanel {
                     .addComponent(jLabel4)
                     .addComponent(jLabel5)
                     .addComponent(jLabel6)
-                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 54, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabel3))
-                .addGap(33, 33, 33)
+                .addGap(37, 37, 37)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(txtPhoneNumber, javax.swing.GroupLayout.DEFAULT_SIZE, 286, Short.MAX_VALUE)
                     .addComponent(txtName)
-                    .addComponent(txtID)
                     .addComponent(txtAddress)
                     .addComponent(txtEmail))
                 .addGap(39, 39, 39))
@@ -140,11 +130,7 @@ public class SupplierView extends javax.swing.JPanel {
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(32, 32, 32)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtID, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(76, 76, 76)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -270,38 +256,35 @@ public class SupplierView extends javax.swing.JPanel {
 
     private void tblSupplierMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblSupplierMouseClicked
         int row = tblSupplier.getSelectedRow();
-
+        try {
+            if (row == -1) {
+                JOptionPane.showMessageDialog(null, "Vui lòng chọn dòng cần xóa");
+                return;
+            }
+        } catch (Exception e) {
+        }
         if (row >= 0 && row < supplierList.size()) {
             Supplier s = supplierList.get(row);
-            txtID.setText(String.valueOf(s.getId()));
             txtName.setText(s.getName());
             txtPhoneNumber.setText(s.getPhone_number());
             txtAddress.setText(s.getAddress());
             txtEmail.setText(s.getEmail());
-            txtID.setEditable(false);
         }
     }//GEN-LAST:event_tblSupplierMouseClicked
 
     private void btnAddMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAddMouseClicked
         // TODO add your handling code here:
-        String id = txtID.getText().trim();
         String name = txtName.getText().trim();
         String phone = txtPhoneNumber.getText().trim();
         String address = txtAddress.getText().trim();
         String email = txtEmail.getText().trim();
 
-        if (id.isEmpty() || name.isEmpty()) {
-            JOptionPane.showMessageDialog(null, "Vui lòng nhập Mã và Tên NCC !!!", "Cảnh báo !!!", JOptionPane.NO_OPTION);
-            txtID.requestFocus();
-            return;
-        }
-
         try {
-            if (supController.isDuplicateId(id)) {
-                JOptionPane.showMessageDialog(null, "Mã NCC đã tồn tại !!!", "Thông báo", JOptionPane.ERROR_MESSAGE);
-                txtID.requestFocus();
+            if (name.isEmpty() || phone.isEmpty() || address.isEmpty() || email.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Vui lòng nhập đầy đủ thông tin NCC !!!", "Cảnh báo !!!", JOptionPane.NO_OPTION);
                 return;
             }
+
             if (phone.length() != 10) {
                 JOptionPane.showMessageDialog(null, "Vui lòng nhập SĐT đủ 10 số", "Thông báo", JOptionPane.ERROR_MESSAGE);
                 txtPhoneNumber.requestFocus();
@@ -312,33 +295,32 @@ public class SupplierView extends javax.swing.JPanel {
             return;
         }
 
-        Supplier sup = new Supplier(Integer.parseInt(id), name, phone, address, email);
-        supplierList.add(sup);
+        Supplier sup = new Supplier(0, name, phone, address, email);
         if (supController.insert(sup)) {
             JOptionPane.showMessageDialog(null, "Thêm NCC thành công !!!", "Thông báo", JOptionPane.INFORMATION_MESSAGE);
-            model.addRow(new Object[]{
-                id, name, phone, address, email
-            });
             clear();
+            loadTable();
         }
     }//GEN-LAST:event_btnAddMouseClicked
 
     private void btnUpdateMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnUpdateMouseClicked
         // TODO add your handling code here:
-        int id = Integer.parseInt(txtID.getText().trim());
         String name = txtName.getText().trim();
         String phone = txtPhoneNumber.getText().trim();
         String address = txtAddress.getText().trim();
         String email = txtEmail.getText().trim();
         int selectedIndex = tblSupplier.getSelectedRow();
+        Supplier s = supplierList.get(selectedIndex);
+        int id = s.getId();
         try {
-            if (name.isEmpty()) {
-                JOptionPane.showMessageDialog(null, "Vui lòng nhập Tên NCC !!!", "Cảnh báo !!!", JOptionPane.NO_OPTION);
+            if (name.isEmpty() || phone.isEmpty() || address.isEmpty() || email.isEmpty()) {
+                JOptionPane.showMessageDialog(null, "Vui lòng nhập đầy đủ thông tin !!!");
                 txtName.requestFocus();
                 return;
             }
+
             if (phone.length() != 10) {
-                JOptionPane.showMessageDialog(null, "Vui lòng nhập SĐT đủ 10 số", "Thông báo", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Vui lòng nhập SĐT đủ 10 số");
                 txtPhoneNumber.requestFocus();
                 return;
             }
@@ -347,10 +329,9 @@ public class SupplierView extends javax.swing.JPanel {
             int confirm = JOptionPane.showConfirmDialog(null, "Bạn có muốn cập nhật không?", "Xác nhận", JOptionPane.YES_NO_OPTION);
             if (confirm == JOptionPane.YES_OPTION) {
                 if (supController.update(newSupplier)) {
-                    clear();
                     JOptionPane.showMessageDialog(null, "Cập nhật thành công!");
-                    supplierList.set(selectedIndex, newSupplier);
-                    loadSuppliersToTable();
+                    clear();
+                    loadTable();
                 } else {
                     JOptionPane.showMessageDialog(null, "Cập nhật thất bại!");
                 }
@@ -363,20 +344,25 @@ public class SupplierView extends javax.swing.JPanel {
     private void btnReloadMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnReloadMouseClicked
         // TODO add your handling code here:
         clear();
-        loadSuppliersToTable();
+        loadTable();
     }//GEN-LAST:event_btnReloadMouseClicked
 
     private void btnDeleteMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDeleteMouseClicked
         // TODO add your handling code here:
         int selectedIndex = tblSupplier.getSelectedRow();
-        int id = Integer.parseInt(txtID.getText());
+        if (selectedIndex == -1) {
+            JOptionPane.showMessageDialog(null, "Vui lòng chọn một dòng !!!");
+            return;
+        }
+
+        Supplier s = supplierList.get(selectedIndex);
+        int id = s.getId();
         int confirm = JOptionPane.showConfirmDialog(null, "Bạn có muốn xóa NCC không?", "Xác nhận", JOptionPane.YES_NO_OPTION);
         if (confirm == JOptionPane.YES_OPTION) {
             if (supController.delete(id)) {
-                clear();
-                supplierList.remove(selectedIndex);
-                loadSuppliersToTable();
                 JOptionPane.showMessageDialog(null, "Xóa NCC thành công", "Thông Báo", JOptionPane.INFORMATION_MESSAGE);
+                clear();
+                loadTable();
             }
         }
     }//GEN-LAST:event_btnDeleteMouseClicked
@@ -397,25 +383,12 @@ public class SupplierView extends javax.swing.JPanel {
 
         for (Supplier s : list) {
             model.addRow(new Object[]{
-                s.getId(), s.getName(), s.getPhone_number(), s.getAddress(), s.getEmail()
+                s.getName(), s.getPhone_number(), s.getAddress(), s.getEmail()
             });
         }
     }//GEN-LAST:event_btnSearchMouseClicked
 
-    public void loadSuppliersToTable() {
-        List<Supplier> list = supController.getAll();
-        // model = (DefaultTableModel) tblSupplier.getModel();
-        model.setRowCount(0);
-        for (Supplier s : list) {
-            model.addRow(new Object[]{s.getId(), s.getName(), s.getPhone_number(), s.getAddress(), s.getEmail()});
-        }
-    }
-
     public static void main(String args[]) {
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
                 if ("Nimbus".equals(info.getName())) {
@@ -447,7 +420,6 @@ public class SupplierView extends javax.swing.JPanel {
     private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
@@ -458,7 +430,6 @@ public class SupplierView extends javax.swing.JPanel {
     private javax.swing.JTable tblSupplier;
     private javax.swing.JTextField txtAddress;
     private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtID;
     private javax.swing.JTextField txtName;
     private javax.swing.JTextField txtPhoneNumber;
     // End of variables declaration//GEN-END:variables

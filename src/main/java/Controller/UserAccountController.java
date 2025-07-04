@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 
 public class UserAccountController {
@@ -22,7 +23,7 @@ public class UserAccountController {
                         rs.getString("username"),
                         rs.getString("password"),
                         rs.getString("role"),
-                        rs.getInt("status")
+                        rs.getString("status")
                 );
                 list.add(u);
             }
@@ -45,7 +46,7 @@ public class UserAccountController {
                         rs.getString("username"),
                         rs.getString("password"),
                         rs.getString("role"),
-                        rs.getInt("status")
+                        rs.getString("status")
                 );
                 result.add(user);
             }
@@ -56,16 +57,26 @@ public class UserAccountController {
     }
 
     public boolean insert(User u) {
-        String sql = "INSERT INTO users VALUES (?, ?, ?, ?, ?, ?)";
-        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, u.getUserId());
-            ps.setString(2, u.getFullName());
-            ps.setString(3, u.getUserName());
-            ps.setString(4, u.getPassword());
-            ps.setString(5, u.getRole());
-            ps.setInt(6, u.getStatus());
+        String sql = "INSERT INTO users(fullName, username, password, role, status) VALUES (?, ?, ?, ?, ?)";
+        try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            ps.setString(1, u.getFullName());
+            ps.setString(2, u.getUserName());
+            ps.setString(3, u.getPassword());
+            ps.setString(4, u.getRole());
+            ps.setString(5, u.getStatus());
 
-            return ps.executeUpdate() > 0;  // trả về true nếu thêm thành công
+            int affectedRow = ps.executeUpdate();
+            if (affectedRow == 0) {
+                System.err.println("Không có tài khoản nào được thêm !!!");
+                return false;
+            }
+
+            ResultSet rs = ps.getGeneratedKeys();
+            if (rs.next()) {
+                u.setUserId(rs.getInt(1));
+            }
+            return true;
+
         } catch (SQLException e) {
             e.printStackTrace();
             return false;
@@ -79,7 +90,7 @@ public class UserAccountController {
             ps.setString(2, u.getUserName());
             ps.setString(3, u.getPassword());
             ps.setString(4, u.getRole());
-            ps.setInt(5, u.getStatus());
+            ps.setString(5, u.getStatus());
             ps.setInt(6, u.getUserId());
 
             return ps.executeUpdate() > 0;
