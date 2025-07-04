@@ -39,12 +39,18 @@ public class ImportReceiptView extends JPanel {
     public int selectedDetailRow = -1;
 
     public ImportReceiptView() {
-        controller = new ImportReceiptController(this);
         initUI();
-        controller.loadCategoriesController();
+        loadData();
+    }
+    
+    public void loadData() {
+        controller = new ImportReceiptController(this);
+        controller.loadCboCategoriesController();
         controller.loadAllProductsController();
         controller.loadReceiptsController();
     }
+    
+    
 
     private void initUI() {
         this.setLayout(new BorderLayout(10, 10));
@@ -93,6 +99,7 @@ public class ImportReceiptView extends JPanel {
 
         panel.add(new JLabel("Giá nhập:"));
         txtImportPrice = new JTextField();
+        txtImportPrice.setEditable(false);
         panel.add(txtImportPrice);
 
         panel.add(new JLabel("Ghi chú:"));
@@ -124,9 +131,12 @@ public class ImportReceiptView extends JPanel {
             @Override
             public Class<?> getColumnClass(int col) {
                 return switch (col) {
-                    case 1 -> Integer.class;
-                    case 2 -> Double.class;
-                    default -> String.class;
+                    case 1 ->
+                        Integer.class;
+                    case 2 ->
+                        Double.class;
+                    default ->
+                        String.class;
                 };
             }
         };
@@ -201,7 +211,9 @@ public class ImportReceiptView extends JPanel {
     }
 
     private void addEventListeners() {
-        cboCategory.addActionListener(e -> controller.filterProductsByCategoryController());
+        cboCategory.addActionListener(e -> controller.loadCboProductController());
+        cboProduct.addActionListener(e -> controller.clickProductController());
+
         btnAddProduct.addActionListener(e -> controller.addProductToListController());
         btnSaveReceipt.addActionListener(e -> controller.saveReceiptController());
         btnEditReceipt.addActionListener(e -> controller.updateReceiptController());

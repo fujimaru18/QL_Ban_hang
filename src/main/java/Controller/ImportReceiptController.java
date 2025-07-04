@@ -77,7 +77,7 @@ public class ImportReceiptController {
         }
     }
 
-public void filterProductsByCategoryController() {
+public void loadCboProductController() {
     importReceiptView.cboProduct.removeAllItems();
     String selectedCategory = (String) importReceiptView.cboCategory.getSelectedItem();
     if (selectedCategory == null || selectedCategory.equals("-- Chọn danh mục --")) {
@@ -94,7 +94,19 @@ public void filterProductsByCategoryController() {
 }
 
 
-    public void loadCategoriesController() {
+public void clickProductController() {
+    Product selectedProduct = (Product) importReceiptView.cboProduct.getSelectedItem();
+    if (selectedProduct != null) {
+        int importPrice = selectedProduct.getImportPrice();
+        importReceiptView.txtImportPrice.setText(String.valueOf(importPrice));
+    } else {
+        importReceiptView.txtImportPrice.setText("");
+    }
+}
+
+
+
+    public void loadCboCategoriesController() {
         try {
             List<Category> categories = getAllCategories();
             importReceiptView.cboCategory.addItem("-- Chọn danh mục --");
