@@ -40,9 +40,6 @@ public class OrderController {
         this.form.getBtnUpdate().addActionListener(new UpdateOrder());
     }
 
-  
-
-
     class UpdateOrder implements ActionListener {
 
         @Override
@@ -85,9 +82,8 @@ public class OrderController {
                     return;
                 }
 
-                if (phone.length() != 10) {
-                    JOptionPane.showMessageDialog(form, "Vui lòng nhập SĐT đủ 10 số!");
-                    return;
+                if (!phone.matches("\\d{10}")) {
+                    throw new IllegalArgumentException("Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số.");
                 }
 
                 CustomerModel customer = new CustomerModel(name, phone, address, note);
@@ -165,9 +161,8 @@ public class OrderController {
                     return;
                 }
 
-                if (phone.length() != 10) {
-                    JOptionPane.showMessageDialog(form, "Vui lòng nhập SĐT đủ 10 số!");
-                    return;
+                if (!phone.matches("\\d{10}")) {
+                    throw new IllegalArgumentException("Số điện thoại không hợp lệ. Vui lòng nhập 10 chữ số.");
                 }
 
                 if (service.hasPendingOrders(phone)) {

@@ -80,6 +80,7 @@ public class Menu extends JFrame {
         //  showPanel("Order"); // Mặc định hiển thị panel Đơn hàng
     }
 
+
     private void createMenuBar() {
 
         JMenuBar menuBar = new JMenuBar();
@@ -229,3 +230,4 @@ public class Menu extends JFrame {
         cardLayout.show(mainPanel, panelKey);
     }
 }
+
