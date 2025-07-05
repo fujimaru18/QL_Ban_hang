@@ -163,7 +163,7 @@ public class Menu extends JFrame {
         customerView = new ManageCustomerView();
         manageInvoiceView = new ManageInvoiceView();
         invoiceDetailView = new InvoiceDetail();
-        ImportReceiptView = new ImportReceiptView();
+        ImportReceiptView = new ImportReceiptView(currentUser);
         lowStockPanel = new LowStockPanel();
         profitPanel = new ProfitPanel();
         thongKeView = new ThongKeView();
