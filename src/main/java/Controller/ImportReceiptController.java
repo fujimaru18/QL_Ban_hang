@@ -77,34 +77,31 @@ public class ImportReceiptController {
         }
     }
 
-public void loadCboProductController() {
-    importReceiptView.cboProduct.removeAllItems();
-    String selectedCategory = (String) importReceiptView.cboCategory.getSelectedItem();
-    if (selectedCategory == null || selectedCategory.equals("-- Chọn danh mục --")) {
-        return;
-    }
+    public void loadCboProductController() {
+        importReceiptView.cboProduct.removeAllItems();
+        String selectedCategory = (String) importReceiptView.cboCategory.getSelectedItem();
+        if (selectedCategory == null || selectedCategory.equals("-- Chọn danh mục --")) {
+            return;
+        }
 
-    Integer categoryId = importReceiptView.categoryMap.get(selectedCategory);
-    for (Product p : importReceiptView.allProducts) {
-        Category category = p.getCategoryId();
-        if (category != null && category.getcategoryId() == categoryId) {
-            importReceiptView.cboProduct.addItem(p);
+        Integer categoryId = importReceiptView.categoryMap.get(selectedCategory);
+        for (Product p : importReceiptView.allProducts) {
+            Category category = p.getCategoryId();
+            if (category != null && category.getcategoryId() == categoryId) {
+                importReceiptView.cboProduct.addItem(p);
+            }
         }
     }
-}
 
-
-public void clickProductController() {
-    Product selectedProduct = (Product) importReceiptView.cboProduct.getSelectedItem();
-    if (selectedProduct != null) {
-        int importPrice = selectedProduct.getImportPrice();
-        importReceiptView.txtImportPrice.setText(String.valueOf(importPrice));
-    } else {
-        importReceiptView.txtImportPrice.setText("");
+    public void clickProductController() {
+        Product selectedProduct = (Product) importReceiptView.cboProduct.getSelectedItem();
+        if (selectedProduct != null) {
+            int importPrice = selectedProduct.getImportPrice();
+            importReceiptView.txtImportPrice.setText(String.valueOf(importPrice));
+        } else {
+            importReceiptView.txtImportPrice.setText("");
+        }
     }
-}
-
-
 
     public void loadCboCategoriesController() {
         try {
@@ -215,7 +212,7 @@ public void clickProductController() {
 
         try {
             ImportReceipt receipt = new ImportReceipt();
-            receipt.setUserId(1);
+            receipt.setUserId(importReceiptView.getUserId());
             receipt.setImportDate(new Timestamp(System.currentTimeMillis()));
             receipt.setNote(importReceiptView.txtNote.getText().trim().isEmpty() ? null : importReceiptView.txtNote.getText().trim());
 
@@ -324,7 +321,6 @@ public void clickProductController() {
             importReceiptView.detailTable.getCellEditor().stopCellEditing();
         }
 
-
         // Lấy dòng đang chọn của bảng chi tiết
         int selectedDetailRow = importReceiptView.detailTable.getSelectedRow();
         if (selectedDetailRow != -1) {
@@ -361,7 +357,7 @@ public void clickProductController() {
             int receiptId = (int) importReceiptView.receiptTableModel.getValueAt(selectedRow, 0);
             ImportReceipt updated = new ImportReceipt();
             updated.setReceiptId(receiptId);
-            updated.setUserId(1); // TODO: Lấy userId từ người dùng đăng nhập
+            updated.setUserId(importReceiptView.getUserId()); // TODO: Lấy userId từ người dùng đăng nhập
             updated.setImportDate(new Timestamp(System.currentTimeMillis())); // Hoặc giữ ngày cũ nếu muốn
             updated.setNote(importReceiptView.txtNote.getText().trim().isEmpty() ? null : importReceiptView.txtNote.getText().trim());
 
@@ -369,7 +365,6 @@ public void clickProductController() {
 //                JOptionPane.showMessageDialog(importReceiptView, "Chi tiết phiếu nhập trống!");
 //                return;
 //            }
-
             boolean ok = updateImportReceipt(updated, importReceiptView.currentDetails);
             if (ok) {
                 JOptionPane.showMessageDialog(importReceiptView, "Cập nhật thành công");

@@ -3,6 +3,7 @@ package View;
 import Controller.ImportReceiptController;
 import Model.ImportReceiptDetail;
 import Model.Product;
+import Model.User;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -37,10 +38,11 @@ public class ImportReceiptView extends JPanel {
     public final int quantityColumnIndex = 1;
     public final int importPriceColumnIndex = 2;
     public int selectedDetailRow = -1;
+    public User currentUser;
 
-    public ImportReceiptView() {
+    public ImportReceiptView(User user) {
         initUI();
-        
+        this.currentUser = user;
     }
     
     public void loadData() {
@@ -50,9 +52,14 @@ public class ImportReceiptView extends JPanel {
         controller.loadReceiptsController();
     }
     
+    public int getUserId(){
+        return currentUser.getUserId();
+    }
+    
     
 
     private void initUI() {
+        
         this.setLayout(new BorderLayout(10, 10));
 
         // Top: input + detail
