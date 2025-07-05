@@ -7,6 +7,7 @@ import View.ManageCustomerView;
 import View.Menu;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.sql.SQLException;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
@@ -61,7 +62,7 @@ public class CustomerController {
 
                 int selectRow = form.getTblCustomer().getSelectedRow();
                 if (selectRow == -1) {
-                    JOptionPane.showMessageDialog(form, "Vui lòng chọn một đơn hàng để xóa!");
+                    JOptionPane.showMessageDialog(form, "Vui lòng chọn khách hàng muốn xóa!");
                     return;
                 }
 
@@ -82,26 +83,56 @@ public class CustomerController {
         }
     }
 
-    class AddCustomer implements ActionListener {
+class AddCustomer implements ActionListener {
 
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            try {
-                String name = form.getCustomerName();
-                String phone = form.getPhoneNumber();
-                String address = form.getAddress();
-                String note = form.getNote();
-                CustomerModel model = new CustomerModel(name, phone, address, note);
-                cusDAO.insert(model);
-                form.loadData();
-                JOptionPane.showMessageDialog(form, "Thêm thành công!");
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                JOptionPane.showMessageDialog(form, "Lỗi tạo khách hàng: " + ex.getMessage());
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        try {
+            String name = form.getCustomerName().trim();
+            String phone = form.getPhoneNumber().trim();
+            String address = form.getAddress().trim();
+            String note = form.getNote().trim();
+
+            // === Kiểm tra dữ liệu ===
+            if (name.isEmpty()) {
+                throw new IllegalArgumentException("Tên khách hàng không được để trống.");
+            }
+            if (name.length() > 100) {
+                throw new IllegalArgumentException("Tên khách hàng không được vượt quá 100 ký tự.");
             }
 
+            if (phone.isEmpty()) {
+                throw new IllegalArgumentException("Số điện thoại không được để trống.");
+            }
+            if (!phone.matches("\\d{10,11}")) {
+                throw new IllegalArgumentException("Số điện thoại không hợp lệ. Vui lòng nhập 10-11 chữ số.");
+            }
+
+            // Kiểm tra số điện thoại đã tồn tại chưa
+            if (cusDAO.isPhoneExists(phone)) {
+                throw new IllegalArgumentException("Số điện thoại đã tồn tại trong hệ thống.");
+            }
+
+            if (address.length() > 255) {
+                throw new IllegalArgumentException("Địa chỉ không được vượt quá 255 ký tự.");
+            }
+
+            CustomerModel model = new CustomerModel(name, phone, address, note);
+            cusDAO.insert(model);
+            form.loadData();
+            JOptionPane.showMessageDialog(form, "Thêm khách hàng thành công!");
+        } catch (IllegalArgumentException ex) {
+            JOptionPane.showMessageDialog(form, "Lỗi nhập liệu: " + ex.getMessage(), "Cảnh báo", JOptionPane.WARNING_MESSAGE);
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(form, "Lỗi kết nối cơ sở dữ liệu: " + ex.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(form, "Lỗi tạo khách hàng: " + ex.getMessage(), "Lỗi", JOptionPane.ERROR_MESSAGE);
         }
     }
+}
+
 
     class UpdateCustomer implements ActionListener {
 
