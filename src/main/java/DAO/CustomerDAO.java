@@ -1,7 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package DAO;
 
 import db.DBConnection;
@@ -35,23 +32,6 @@ public class CustomerDAO {
         return -1;
     }
 
-//    public void update(int id, String name, String phone, String address, String note) {
-//        String sql = "UPDATE customers SET fullname = ?, phone = ?, address =? , note= ?  WHERE customerId = ?";
-//        try (Connection con = DBconnect.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
-//
-//            ps.setString(1, name);
-//            ps.setString(2, phone);
-//            ps.setString(3, address);
-//            ps.setString(4, note);
-//            ps.setInt(5, id);
-//
-//            ps.executeUpdate();  // true nếu cập nhật thành công
-//
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        }
-//    }
-//    
     public void update(CustomerModel item) {
         String sql = "UPDATE customers SET fullname = ?, phone = ?, address =? , note= ?  WHERE customerId = ?";
         try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {

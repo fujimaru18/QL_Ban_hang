@@ -1,6 +1,6 @@
 package Controller;
 
-
+import DAO.ProductDAO;
 import Model.CartiItemModel;
 import Model.CustomerModel;
 import Model.Product;
@@ -13,6 +13,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
@@ -25,6 +26,7 @@ public class OrderController {
     private OrderView form;
     private OrderService service;
     private Menu mainApp;
+    private ProductDAO productDAO;
     private List<CartiItemModel> cartItems = new ArrayList<>();
 
     public OrderController(OrderView form, OrderService service, Menu mainApp) {
@@ -36,9 +38,10 @@ public class OrderController {
         this.form.getBtnAddOrder().addActionListener(new CreateOrderListener());
         this.form.getCreateInvoice().addActionListener(new CreateInvoice());
         this.form.getBtnUpdate().addActionListener(new UpdateOrder());
-
-       
     }
+
+  
+
 
     class UpdateOrder implements ActionListener {
 
@@ -77,8 +80,13 @@ public class OrderController {
                 String note = form.getNote();
                 List<CartiItemModel> cartItems = form.getCartItems();
 
-                if (name.isEmpty() || phone.isEmpty() || cartItems.isEmpty()) {
+                if (name.isEmpty() || cartItems.isEmpty() || address.isEmpty()) {
                     JOptionPane.showMessageDialog(form, "Vui lòng nhập đầy đủ thông tin!");
+                    return;
+                }
+
+                if (phone.length() != 10) {
+                    JOptionPane.showMessageDialog(form, "Vui lòng nhập SĐT đủ 10 số!");
                     return;
                 }
 
@@ -94,7 +102,7 @@ public class OrderController {
 
                 // ✅ Gọi đúng hàm hiển thị hóa đơn từ Menu
                 mainApp.showInvoiceView(orderId);
-
+                form.clearForm();
                 System.out.println("Order ID: " + orderId);
             } catch (Exception ex) {
                 ex.printStackTrace();
@@ -152,8 +160,13 @@ public class OrderController {
                 String note = form.getNote();
                 List<CartiItemModel> cartItems = form.getCartItems();
 
-                if (name.isEmpty() || phone.isEmpty() || cartItems.isEmpty()) {
+                if (name.isEmpty() || cartItems.isEmpty() || address.isEmpty()) {
                     JOptionPane.showMessageDialog(form, "Vui lòng nhập đầy đủ thông tin!");
+                    return;
+                }
+
+                if (phone.length() != 10) {
+                    JOptionPane.showMessageDialog(form, "Vui lòng nhập SĐT đủ 10 số!");
                     return;
                 }
 

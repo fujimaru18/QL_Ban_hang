@@ -40,7 +40,7 @@ public class ImportReceiptView extends JPanel {
 
     public ImportReceiptView() {
         initUI();
-        loadData();
+        
     }
     
     public void loadData() {
