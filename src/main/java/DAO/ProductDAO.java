@@ -11,6 +11,8 @@ import java.util.List;
 
 public class ProductDAO {
 
+
+
     public List<Product> getAll() {
         List<Product> list = new ArrayList<>();
         String sql = "SELECT * FROM " + DBConstants.TABLE_PRODUCT;
@@ -167,7 +169,7 @@ public class ProductDAO {
 
     public List<Product> getByCategoryId(int cateId) {
         List<Product> list = new ArrayList<>();
-        String sql = "SELECT productId, productName, salePrice, categoryId FROM products WHERE categoryId = ?";
+        String sql = "SELECT productId, productName, salePrice, categoryId FROM products WHERE categoryId = ? AND stockQuantity > 0 AND status = 0";
 
         try (Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
@@ -248,4 +250,26 @@ public class ProductDAO {
         }
         return list;
     }
+
+    public List<String> getAllProductNames(String input) {
+        List<String> list = new ArrayList<>();
+        String sql = "SELECT productName FROM products WHERE productName LIKE ?";
+
+        try (Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+
+            stmt.setString(1, "%" + input + "%");  // ✅ đặt dấu % ở trong giá trị, không phải trong SQL string
+
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                String name = rs.getString("productName"); // ✅ cột phải đúng tên trong DB
+                list.add(name);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return list;
+    }
+
 }

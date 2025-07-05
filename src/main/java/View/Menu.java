@@ -84,6 +84,7 @@ public class Menu extends JFrame {
         JMenuItem donHangItem = new JMenuItem("Đơn hàng");
         donHangItem.addActionListener(e -> {
             orderView.setCbCate();
+            orderView.clearForm();
             showPanel("Order");
         });
         JMenuItem ImportReceiptItem = new JMenuItem("Phiếu nhập hàng");
