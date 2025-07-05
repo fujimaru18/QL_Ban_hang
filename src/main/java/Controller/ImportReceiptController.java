@@ -104,8 +104,11 @@ public class ImportReceiptController {
     }
 
     public void loadCboCategoriesController() {
+        importReceiptView.cboCategory.removeAllItems();
+
         try {
             List<Category> categories = getAllCategories();
+
             importReceiptView.cboCategory.addItem("-- Chọn danh mục --");
             for (Category c : categories) {
                 importReceiptView.cboCategory.addItem(c.getName());
