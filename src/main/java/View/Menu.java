@@ -12,9 +12,11 @@ import Controller.OrderController;
 import Controller.ProductController;
 import Controller.ProfitController;
 import Controller.SupplierController;
+import Controller.UserAccountController;
 import DAO.OrderDAO;
 import DAO.ProductDAO;
 import DAO.ProfitDAO;
+import Model.User;
 import Service.InvoiceService;
 import Service.OrderService;
 
@@ -23,14 +25,16 @@ import java.awt.*;
 import java.sql.SQLException;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import static util.Constants.UIConstants.APP_TITLE;
-import view.SupplierView;
+import View.SupplierView;
+import view.UserAccountView;
 
 public class Menu extends JFrame {
 
     private JPanel mainPanel;
     private CardLayout cardLayout;
-
+    private User currentUser;
     // Khai báo view & controller
+    private UserAccountView userAccountView;
     private CategoryView categoryView;
     private ProductView productView;
     private SupplierView supplierView;
@@ -45,6 +49,7 @@ public class Menu extends JFrame {
     private ProfitPanel profitPanel;
     private ThongKeView thongKeView;
 
+    private UserAccountController userAccountController;
     private CategoryController categoryController;
     private ProductController productController;
     private SupplierController supplierController;
@@ -59,9 +64,10 @@ public class Menu extends JFrame {
     private ProfitController profitController;
     private OrderDAO orderDAO;
 
-    public Menu() {
+    public Menu(User user) {
+        this.currentUser = user;
         setTitle(APP_TITLE);
-        setSize(800, 600);
+        setSize(1000, 800);
         setDefaultCloseOperation(EXIT_ON_CLOSE);
         setLocationRelativeTo(null);
 
@@ -114,12 +120,16 @@ public class Menu extends JFrame {
 
         JMenuItem nhaCungCapItem = new JMenuItem("Quản lý Nhà Cung Cấp");
         nhaCungCapItem.addActionListener(e -> cardLayout.show(mainPanel, "NhaCungCap"));
-
-        menu.add(danhMucItem);
-        menu.add(sanPhamItem);
-        menu.add(nhaCungCapItem);
-        menu.add(ImportReceiptItem);
+        JMenuItem userAccountItem = new JMenuItem("Quản lý Tài Khoản");
+        userAccountItem.addActionListener(e -> cardLayout.show(mainPanel, "QuanLyTaiKhoan"));
+        if ("Admin".equalsIgnoreCase(currentUser.getRole())) {
+            menu.add(userAccountItem);
+        }
         menu.add(ThongKeItem);
+        menu.add(danhMucItem); 
+        menu.add(nhaCungCapItem);
+        menu.add(sanPhamItem);
+        menu.add(ImportReceiptItem);
         menu.add(donHangItem);
         menu.add(manageOrderItem);
         menu.add(customerItem);
@@ -142,6 +152,7 @@ public class Menu extends JFrame {
         mainPanel.add(welcomePanel, "welcome");
 
         // Tạo & thêm các view và controller
+        userAccountView = new UserAccountView();
         categoryView = new CategoryView();
         supplierView = new SupplierView();
         productView = new ProductView();
@@ -154,7 +165,8 @@ public class Menu extends JFrame {
         lowStockPanel = new LowStockPanel();
         profitPanel = new ProfitPanel();
         thongKeView = new ThongKeView();
-
+        
+        userAccountController = new UserAccountController();
         importReceiptController = new ImportReceiptController(ImportReceiptView);
         categoryController = new CategoryController(categoryView);
         productController = new ProductController(productView);
@@ -166,11 +178,12 @@ public class Menu extends JFrame {
         manageInvoiceController = new ManageInvoiceController(manageInvoiceView, invoiceDetailView, this);
         invoiceDetailController = new InvoiceDetailController(invoiceDetailView, this);
 
+        mainPanel.add(userAccountView,"QuanLyTaiKhoan");
         mainPanel.add(categoryView, "DanhMuc");
-        mainPanel.add(ImportReceiptView,"Phiếu nhập hàng");
-        mainPanel.add(lowStockPanel,"Tồn kho");
-        mainPanel.add(profitPanel,"Lợi nhuận");
-        mainPanel.add(thongKeView,"Thống kê");
+        mainPanel.add(ImportReceiptView, "Phiếu nhập hàng");
+        mainPanel.add(lowStockPanel, "Tồn kho");
+        mainPanel.add(profitPanel, "Lợi nhuận");
+        mainPanel.add(thongKeView, "Thống kê");
         mainPanel.add(productView, "SanPham");
         mainPanel.add(supplierView, "NhaCungCap");
         mainPanel.add(orderView, "Order");
@@ -198,10 +211,10 @@ public class Menu extends JFrame {
         cardLayout.show(mainPanel, panelKey);
     }
 
-    public static void main(String[] args) {
-        SwingUtilities.invokeLater(() -> {
-            Menu menu = new Menu();
-            menu.setVisible(true);
-        });
-    }
+//    public static void main(String[] args) {
+//        SwingUtilities.invokeLater(() -> {
+//            Menu menu = new Menu();
+//            menu.setVisible(true);
+//        });
+//    }
 }

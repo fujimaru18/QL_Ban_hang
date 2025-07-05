@@ -1,5 +1,7 @@
+
 package Controller;
 
+import Model.User;
 import java.sql.Connection;
 import db.DBConnection;
 import java.sql.PreparedStatement;
@@ -8,19 +10,27 @@ import java.sql.SQLException;
 
 public class LoginController {
 
-    public boolean login(String username, String password) {
+    public User login(String username, String password) {
         String sql = "SELECT * FROM users WHERE username = ? AND password = ?";
-        try {
-            Connection con = DBConnection.getConnection();
-            if (con != null) {
-                PreparedStatement ps = con.prepareStatement(sql);
-                ps.setString(1, username);
-                ps.setString(2, password);
-                ResultSet rs = ps.executeQuery();
-                return rs.next();
+        try (Connection conn = DBConnection.getConnection(); PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setString(1, username);
+            ps.setString(2, password);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return new User(
+                            rs.getInt("userId"),
+                            rs.getString("fullName"),
+                            rs.getString("username"),
+                            rs.getString("password"),
+                            rs.getString("role"),
+                            rs.getString("status")
+                    );
+                }
             }
         } catch (SQLException e) {
+            e.printStackTrace();
         }
-        return false;
+        return null;
     }
 }
