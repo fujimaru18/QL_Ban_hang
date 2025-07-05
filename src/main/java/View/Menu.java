@@ -77,6 +77,7 @@ public class Menu extends JFrame {
         showPanel("Order"); // Mặc định hiển thị panel Đơn hàng
     }
 
+
     private void createMenuBar() {
         JMenuBar menuBar = new JMenuBar();
         JMenu menu = new JMenu("Quản lý");
@@ -126,7 +127,7 @@ public class Menu extends JFrame {
             menu.add(userAccountItem);
         }
         menu.add(ThongKeItem);
-        menu.add(danhMucItem); 
+        menu.add(danhMucItem);
         menu.add(nhaCungCapItem);
         menu.add(sanPhamItem);
         menu.add(ImportReceiptItem);
@@ -165,7 +166,7 @@ public class Menu extends JFrame {
         lowStockPanel = new LowStockPanel();
         profitPanel = new ProfitPanel();
         thongKeView = new ThongKeView();
-        
+
         userAccountController = new UserAccountController();
         importReceiptController = new ImportReceiptController(ImportReceiptView);
         categoryController = new CategoryController(categoryView);
@@ -178,7 +179,7 @@ public class Menu extends JFrame {
         manageInvoiceController = new ManageInvoiceController(manageInvoiceView, invoiceDetailView, this);
         invoiceDetailController = new InvoiceDetailController(invoiceDetailView, this);
 
-        mainPanel.add(userAccountView,"QuanLyTaiKhoan");
+        mainPanel.add(userAccountView, "QuanLyTaiKhoan");
         mainPanel.add(categoryView, "DanhMuc");
         mainPanel.add(ImportReceiptView, "Phiếu nhập hàng");
         mainPanel.add(lowStockPanel, "Tồn kho");
@@ -217,4 +218,6 @@ public class Menu extends JFrame {
 //            menu.setVisible(true);
 //        });
 //    }
+  
 }
+
