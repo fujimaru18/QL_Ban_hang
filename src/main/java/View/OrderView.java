@@ -81,8 +81,6 @@ public class OrderView extends javax.swing.JPanel {
         btnUpdateOrder = new javax.swing.JButton();
         jLabel6 = new javax.swing.JLabel();
         cbCategories = new javax.swing.JComboBox<>();
-        editor = new javax.swing.JTextField();
-        btnSearch = new javax.swing.JButton();
 
         btnAddOrder.setLabel("Tạo đơn hàng");
         btnAddOrder.setName("btnOrder"); // NOI18N
@@ -237,10 +235,6 @@ public class OrderView extends javax.swing.JPanel {
             }
         });
 
-        editor.setText("jTextField1");
-
-        btnSearch.setText("Tìm kiếm");
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
@@ -281,11 +275,7 @@ public class OrderView extends javax.swing.JPanel {
                                 .addGap(18, 18, 18)
                                 .addComponent(btnDelete)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnUpdate))
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(editor, javax.swing.GroupLayout.PREFERRED_SIZE, 197, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnSearch))))
+                                .addComponent(btnUpdate))))
                     .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 654, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
@@ -297,10 +287,7 @@ public class OrderView extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(jLabel6)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cbCategories, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(editor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnSearch))
+                .addComponent(cbCategories, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel7)
@@ -571,13 +558,7 @@ public class OrderView extends javax.swing.JPanel {
         return btnCreateInvoice;
     }
 
-    public String getEditor() {
-        return editor.getText().trim();
-    }
-
-    public JButton getBtnSearch() {
-        return btnSearch;
-    }
+  
     
     
     public void setCustomerInfo(CustomerModel customer) {
@@ -617,12 +598,10 @@ public class OrderView extends javax.swing.JPanel {
     private javax.swing.JButton btnAddOrder;
     private javax.swing.JButton btnCreateInvoice;
     private javax.swing.JButton btnDelete;
-    private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;
     private javax.swing.JButton btnUpdateOrder;
     private javax.swing.JComboBox<Object> cbCategories;
     private javax.swing.JComboBox<Object> cbProducts;
-    private javax.swing.JTextField editor;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
