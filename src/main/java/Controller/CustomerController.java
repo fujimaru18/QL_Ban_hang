@@ -104,6 +104,7 @@ class AddCustomer implements ActionListener {
             if (phone.isEmpty()) {
                 throw new IllegalArgumentException("Số điện thoại không được để trống.");
             }
+            
             if (!phone.matches("\\d{10,11}")) {
                 throw new IllegalArgumentException("Số điện thoại không hợp lệ. Vui lòng nhập 10-11 chữ số.");
             }
