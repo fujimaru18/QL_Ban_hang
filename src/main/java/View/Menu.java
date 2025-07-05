@@ -26,6 +26,8 @@ import java.sql.SQLException;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import static util.Constants.UIConstants.APP_TITLE;
 import View.SupplierView;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import view.UserAccountView;
 
 public class Menu extends JFrame {
@@ -74,10 +76,12 @@ public class Menu extends JFrame {
         orderDAO = new OrderDAO();
         createMenuBar();
         createMainPanel();
-        showPanel("Order"); // Mặc định hiển thị panel Đơn hàng
+
+        //  showPanel("Order"); // Mặc định hiển thị panel Đơn hàng
     }
 
     private void createMenuBar() {
+
         JMenuBar menuBar = new JMenuBar();
         JMenu menu = new JMenu("Quản lý");
 
@@ -95,7 +99,7 @@ public class Menu extends JFrame {
         });
         JMenuItem ImportReceiptItem = new JMenuItem("Phiếu nhập hàng");
         ImportReceiptItem.addActionListener(e -> {
-        ImportReceiptView.loadData();
+            ImportReceiptView.loadData();
             showPanel("Phiếu nhập hàng");
         });
         JMenuItem ThongKeItem = new JMenuItem("Thống kê");
@@ -127,7 +131,7 @@ public class Menu extends JFrame {
             menu.add(userAccountItem);
         }
         menu.add(ThongKeItem);
-        menu.add(danhMucItem); 
+        menu.add(danhMucItem);
         menu.add(nhaCungCapItem);
         menu.add(sanPhamItem);
         menu.add(ImportReceiptItem);
@@ -146,11 +150,24 @@ public class Menu extends JFrame {
         mainPanel = new JPanel(cardLayout);
 
         // Panel chào mừng mặc định
+        JButton btnLogOut = new JButton("Đăng xuất");
         JPanel welcomePanel = new JPanel(new BorderLayout());
         JLabel welcomeLabel = new JLabel("Chào mừng đến với hệ thống quản lý", JLabel.CENTER);
         welcomeLabel.setFont(new Font("Arial", Font.BOLD, 20));
         welcomePanel.add(welcomeLabel, BorderLayout.CENTER);
+        welcomePanel.add(btnLogOut);
         mainPanel.add(welcomePanel, "welcome");
+
+        btnLogOut.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                int confirm = JOptionPane.showConfirmDialog(null, "Bạn có chắc chắn muốn đăng xuất?", "Xác nhận", JOptionPane.YES_NO_OPTION);
+                if (confirm == JOptionPane.YES_OPTION) {
+                    dispose();
+                    new LoginView().setVisible(true);
+                }
+            }
+        });
 
         // Tạo & thêm các view và controller
         userAccountView = new UserAccountView();
@@ -166,7 +183,7 @@ public class Menu extends JFrame {
         lowStockPanel = new LowStockPanel();
         profitPanel = new ProfitPanel();
         thongKeView = new ThongKeView();
-        
+
         userAccountController = new UserAccountController();
         importReceiptController = new ImportReceiptController(ImportReceiptView);
         categoryController = new CategoryController(categoryView);
@@ -179,7 +196,7 @@ public class Menu extends JFrame {
         manageInvoiceController = new ManageInvoiceController(manageInvoiceView, invoiceDetailView, this);
         invoiceDetailController = new InvoiceDetailController(invoiceDetailView, this);
 
-        mainPanel.add(userAccountView,"QuanLyTaiKhoan");
+        mainPanel.add(userAccountView, "QuanLyTaiKhoan");
         mainPanel.add(categoryView, "DanhMuc");
         mainPanel.add(ImportReceiptView, "Phiếu nhập hàng");
         mainPanel.add(lowStockPanel, "Tồn kho");
@@ -211,11 +228,4 @@ public class Menu extends JFrame {
         mainPanel.add(invoiceView, panelKey);
         cardLayout.show(mainPanel, panelKey);
     }
-
-//    public static void main(String[] args) {
-//        SwingUtilities.invokeLater(() -> {
-//            Menu menu = new Menu();
-//            menu.setVisible(true);
-//        });
-//    }
 }
