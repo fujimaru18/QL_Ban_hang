@@ -29,4 +29,5 @@
             <version>1.4</version>
         </dependency>
     </dependencies>
+    <name>QL_Ban_hang_long</name>
 </project>
