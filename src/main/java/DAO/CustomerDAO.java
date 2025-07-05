@@ -52,7 +52,6 @@ public class CustomerDAO {
 //        }
 //    }
 //    
-    
     public void update(CustomerModel item) {
         String sql = "UPDATE customers SET fullname = ?, phone = ?, address =? , note= ?  WHERE customerId = ?";
         try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -61,7 +60,7 @@ public class CustomerDAO {
             ps.setString(2, item.getPhone());
             ps.setString(3, item.getAddress());
             ps.setString(4, item.getNote());
-            ps.setInt(5,item.getCustomerId());
+            ps.setInt(5, item.getCustomerId());
 
             ps.executeUpdate();  // true nếu cập nhật thành công
 
@@ -151,21 +150,23 @@ public class CustomerDAO {
     public List<CustomerModel> search(String keyword) throws SQLException {
         List<CustomerModel> list = new ArrayList<>();
 
-        String sql = "SELECT * FROM customers WHERE "
-                + "CAST(customerId AS CHAR) LIKE ? OR "
-                + // tìm gần đúng ID
-                "fullName LIKE ? OR "
-                + "phone LIKE ? OR "
-                + "address LIKE ?";
+        String sql;
+        boolean isEmpty = (keyword == null || keyword.trim().isEmpty());
+        boolean isNumeric = !isEmpty && keyword.trim().matches("\\d+");
+
+        if (isEmpty) {
+            // Lấy tất cả
+            sql = "SELECT * FROM customers ORDER BY customerId DESC";
+        } else {
+            // Tìm chính xác theo ID
+            sql = "SELECT * FROM customers WHERE customerId = ?";
+        }
 
         try (Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            String searchKey = "%" + keyword + "%";
-
-            stmt.setString(1, searchKey);
-            stmt.setString(2, searchKey);
-            stmt.setString(3, searchKey);
-            stmt.setString(4, searchKey);
+            if (!isEmpty) {
+                stmt.setInt(1, Integer.parseInt(keyword.trim()));
+            }
 
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -196,6 +197,18 @@ public class CustomerDAO {
             }
         }
         return -1; // Không tìm thấy
+    }
+
+    public boolean isPhoneExists(String phoneNumber) throws SQLException {
+        String sql = "SELECT COUNT(*) FROM customers WHERE phone = ?";
+        try (Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, phoneNumber);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt(1) > 0;
+            }
+        }
+        return false;
     }
 
 }

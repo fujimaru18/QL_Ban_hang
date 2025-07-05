@@ -94,6 +94,7 @@ public class Menu extends JFrame {
         });
         JMenuItem ImportReceiptItem = new JMenuItem("Phiếu nhập hàng");
         ImportReceiptItem.addActionListener(e -> {
+        ImportReceiptView.loadData();
             showPanel("Phiếu nhập hàng");
         });
         JMenuItem ThongKeItem = new JMenuItem("Thống kê");
