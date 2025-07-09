@@ -9,37 +9,31 @@ import Model.CustomerModel;
 import Model.OrderDetailModel;
 import Model.OrderModel;
 import Service.OrderService;
+import View.Home;
 import View.ManageOrderView;
 import View.Menu;
 import View.OrderView;
-import java.awt.Color;
-import java.awt.Component;
-import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import javax.swing.JOptionPane;
-import javax.swing.JTable;
 import javax.swing.event.ListSelectionEvent;
 import javax.swing.event.ListSelectionListener;
-import javax.swing.table.DefaultTableCellRenderer;
-import javax.swing.table.DefaultTableModel;
 
 public class ManageOrderController {
     
     private ManageOrderView form;
     private OrderView orderView;
-    private Menu main;
+    private Home main;
     private List<CartiItemModel> cartItems = new ArrayList<>();
     private OrderService service;
     private OrderDAO orderDAO;
     private CustomerDAO customerDAO;
     private OrderDetailDAO orderDetailDAO;
     
-    public ManageOrderController(ManageOrderView form, OrderView orderView, Menu main) {
+    public ManageOrderController(ManageOrderView form, OrderView orderView, Home main) {
         this.form = form;
         this.orderView = orderView;
         this.main = main;

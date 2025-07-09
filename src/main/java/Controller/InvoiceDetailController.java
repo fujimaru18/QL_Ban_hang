@@ -1,5 +1,6 @@
 package Controller;
 
+import View.Home;
 import View.InvoiceDetail;
 import View.Menu;
 import java.awt.event.ActionEvent;
@@ -13,9 +14,9 @@ import java.io.*;
 public class InvoiceDetailController {
 
     private static InvoiceDetail form;
-    private static Menu menu;
+    private static Home menu;
 
-    public InvoiceDetailController(InvoiceDetail form, Menu menu) {
+    public InvoiceDetailController(InvoiceDetail form, Home menu) {
         this.form = form;
         this.menu = menu;
 

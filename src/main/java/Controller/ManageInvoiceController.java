@@ -4,6 +4,7 @@ import App.MainApp;
 import DAO.InvoiceDAO;
 import Model.InvoiceDetailModel;
 import Model.InvoiceModel;
+import View.Home;
 import View.InvoiceDetail;
 import View.ManageInvoiceView;
 import View.Menu;
@@ -19,9 +20,9 @@ public class ManageInvoiceController {
     private ManageInvoiceView form;
     private InvoiceDAO invoiceDAO;
     private InvoiceDetail invoiceDetail;
-    private Menu main;
+    private Home main;
 
-    public ManageInvoiceController(ManageInvoiceView manageInvoiceView, InvoiceDetail invoiceDetail, Menu main) {
+    public ManageInvoiceController(ManageInvoiceView manageInvoiceView, InvoiceDetail invoiceDetail, Home main) {
         this.form = manageInvoiceView;
         this.invoiceDetail = invoiceDetail;
         this.main = main;

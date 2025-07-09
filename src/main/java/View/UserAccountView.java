@@ -20,7 +20,6 @@ public class UserAccountView extends javax.swing.JPanel {
         model = new DefaultTableModel();
         userAccountCtrl = new UserAccountController();
         loadTable();
-        System.out.println("" + userList.size());
     }
 
     public void loadTable() {

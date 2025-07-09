@@ -1,10 +1,9 @@
 package Controller;
 
-import App.MainApp;
 import DAO.CustomerDAO;
 import Model.CustomerModel;
+import View.Home;
 import View.ManageCustomerView;
-import View.Menu;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.sql.SQLException;
@@ -16,9 +15,9 @@ public class CustomerController {
 
     private ManageCustomerView form;
     private CustomerDAO cusDAO = new CustomerDAO();
-    private Menu main;
+    private Home main;
 
-    public CustomerController(ManageCustomerView form, Menu main) {
+    public CustomerController(ManageCustomerView form, Home main) {
         this.form = form;
         this.main = main;
         this.form.getBtnAdd().addActionListener(new AddCustomer());

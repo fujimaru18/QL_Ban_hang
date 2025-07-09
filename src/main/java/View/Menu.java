@@ -14,15 +14,12 @@ import Controller.ProfitController;
 import Controller.SupplierController;
 import Controller.UserAccountController;
 import DAO.OrderDAO;
-import DAO.ProductDAO;
-import DAO.ProfitDAO;
 import Model.User;
 import Service.InvoiceService;
 import Service.OrderService;
 
 import javax.swing.*;
 import java.awt.*;
-import java.sql.SQLException;
 import static javax.swing.WindowConstants.EXIT_ON_CLOSE;
 import static util.Constants.UIConstants.APP_TITLE;
 import View.SupplierView;
@@ -191,11 +188,11 @@ public class Menu extends JFrame {
         productController = new ProductController(productView);
         categoryController.setProductController(productController);
         OrderService orderService = new OrderService();
-        orderController = new OrderController(orderView, orderService, this);
-        manageOrderController = new ManageOrderController(manageOrderView, orderView, this);
-        customerController = new CustomerController(customerView, this);
-        manageInvoiceController = new ManageInvoiceController(manageInvoiceView, invoiceDetailView, this);
-        invoiceDetailController = new InvoiceDetailController(invoiceDetailView, this);
+        //orderController = new OrderController(orderView, orderService, this);
+        //manageOrderController = new ManageOrderController(manageOrderView, orderView, this);
+        //customerController = new CustomerController(customerView, this);
+        //manageInvoiceController = new ManageInvoiceController(manageInvoiceView, invoiceDetailView, this);
+        //invoiceDetailController = new InvoiceDetailController(invoiceDetailView, this);
 
         mainPanel.add(userAccountView, "QuanLyTaiKhoan");
         mainPanel.add(categoryView, "DanhMuc");

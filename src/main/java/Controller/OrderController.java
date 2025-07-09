@@ -6,6 +6,7 @@ import Model.CustomerModel;
 import Model.Product;
 import Service.InvoiceService;
 import Service.OrderService;
+import View.Home;
 import View.InvoiceView;
 import View.Menu;
 import View.OrderView;
@@ -17,19 +18,15 @@ import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 
-/**
- *
- * @author Tuong Hue
- */
 public class OrderController {
 
     private OrderView form;
     private OrderService service;
-    private Menu mainApp;
+    private Home mainApp;
     private ProductDAO productDAO;
     private List<CartiItemModel> cartItems = new ArrayList<>();
 
-    public OrderController(OrderView form, OrderService service, Menu mainApp) {
+    public OrderController(OrderView form, OrderService service, Home mainApp) {
         this.form = form;
         this.service = new OrderService();
         this.mainApp = mainApp;

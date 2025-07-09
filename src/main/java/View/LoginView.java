@@ -12,6 +12,7 @@ public class LoginView extends javax.swing.JFrame {
 
     public LoginView() {
         initComponents();
+        setLocationRelativeTo(null);
     }
 
     public void clearTextField() {
@@ -159,9 +160,9 @@ public class LoginView extends javax.swing.JFrame {
         String password = new String(txtPassword.getPassword()).trim();
 
         User user = loginCtr.login(username, password);
-        System.out.println("" + username + " " + password);
         if (user != null) {
-            new Menu(user).setVisible(true);
+           // new Menu(user).setVisible(true);
+           new Home(user).setVisible(true);
             this.dispose();
         } else {
             JOptionPane.showMessageDialog(null, "Sai tài khoản hoặc mật khẩu", "Lỗi", JOptionPane.ERROR_MESSAGE);
