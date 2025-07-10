@@ -30,11 +30,33 @@ public class OrderController {
         this.form = form;
         this.service = new OrderService();
         this.mainApp = mainApp;
+        this.productDAO = new ProductDAO();
         // Gắn sự kiện cho nút "Tạo đơn hàng"
         this.form.getBtnAddCart().addActionListener(new AddCartListener());
         this.form.getBtnAddOrder().addActionListener(new CreateOrderListener());
         this.form.getCreateInvoice().addActionListener(new CreateInvoice());
         this.form.getBtnUpdate().addActionListener(new UpdateOrder());
+        this.form.getBtnSearch().addActionListener(new SearchProduct());
+
+    }
+
+    class SearchProduct implements ActionListener {
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            try {
+                String key = form.getTxtSearch();
+                List<Product> items = productDAO.getAllProductNames(key);
+
+                form.getCbProduct().removeAllItems();
+                for (Product product : items) {
+                    form.getCbProduct().addItem(product);
+                }
+            } catch (Exception ex) {
+                ex.printStackTrace();
+                JOptionPane.showMessageDialog(form, "Lỗi tạo đơn hàng: " + ex.getMessage());
+            }
+        }
     }
 
     class UpdateOrder implements ActionListener {

@@ -73,6 +73,8 @@ public class OrderView extends javax.swing.JPanel {
         btnAdd = new javax.swing.JButton();
         btnDelete = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
+        txtSearch = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
         jScrollPane2 = new javax.swing.JScrollPane();
         tbCartItem = new javax.swing.JTable();
         pnBottom = new javax.swing.JPanel();
@@ -116,7 +118,6 @@ public class OrderView extends javax.swing.JPanel {
         pnText.setBackground(UIConstants.PANEL_BG);
         pnText.setMaximumSize(new java.awt.Dimension(942, 160));
         pnText.setPreferredSize(new java.awt.Dimension(942, 160));
-        pnText.setLayout(new java.awt.GridBagLayout());
 
         lblDanhMuc.setFont(UIConstants.DEFAULT_FONT);
         lblDanhMuc.setForeground(UIConstants.TEXT_COLOR);
@@ -124,12 +125,6 @@ public class OrderView extends javax.swing.JPanel {
         lblDanhMuc.setMaximumSize(new java.awt.Dimension(100, 25));
         lblDanhMuc.setMinimumSize(new java.awt.Dimension(0, 0));
         lblDanhMuc.setPreferredSize(new java.awt.Dimension(100, 25));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 0;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(lblDanhMuc, gridBagConstraints);
 
         cbProducts.setFont(UIConstants.DEFAULT_FONT);
         cbProducts.setForeground(UIConstants.TEXT_COLOR);
@@ -142,12 +137,6 @@ public class OrderView extends javax.swing.JPanel {
                 cbProductsActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(cbProducts, gridBagConstraints);
 
         lblTenSP.setFont(UIConstants.DEFAULT_FONT);
         lblTenSP.setForeground(UIConstants.TEXT_COLOR);
@@ -155,12 +144,6 @@ public class OrderView extends javax.swing.JPanel {
         lblTenSP.setMaximumSize(new java.awt.Dimension(100, 25));
         lblTenSP.setMinimumSize(new java.awt.Dimension(0, 0));
         lblTenSP.setPreferredSize(new java.awt.Dimension(100, 25));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(lblTenSP, gridBagConstraints);
 
         cbCategories.setFont(UIConstants.DEFAULT_FONT);
         cbCategories.setForeground(UIConstants.TEXT_COLOR);
@@ -173,12 +156,6 @@ public class OrderView extends javax.swing.JPanel {
                 cbCategoriesActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 0;
-        gridBagConstraints.gridy = 1;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(cbCategories, gridBagConstraints);
 
         lblSoLuong.setFont(UIConstants.DEFAULT_FONT);
         lblSoLuong.setForeground(UIConstants.TEXT_COLOR);
@@ -186,12 +163,6 @@ public class OrderView extends javax.swing.JPanel {
         lblSoLuong.setMaximumSize(new java.awt.Dimension(100, 25));
         lblSoLuong.setMinimumSize(new java.awt.Dimension(0, 0));
         lblSoLuong.setPreferredSize(new java.awt.Dimension(100, 25));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 2;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(lblSoLuong, gridBagConstraints);
 
         txtQuantity.setFont(UIConstants.DEFAULT_FONT);
         txtQuantity.setForeground(UIConstants.TEXT_COLOR);
@@ -199,11 +170,6 @@ public class OrderView extends javax.swing.JPanel {
         txtQuantity.setMinimumSize(new java.awt.Dimension(0, 0));
         txtQuantity.setName("txtQuantity"); // NOI18N
         txtQuantity.setPreferredSize(new java.awt.Dimension(250, 25));
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 1;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(txtQuantity, gridBagConstraints);
 
         btnAdd.setBackground(UIConstants.BUTTON_COLOR_BG);
         btnAdd.setFont(UIConstants.DEFAULT_FONT);
@@ -219,12 +185,6 @@ public class OrderView extends javax.swing.JPanel {
                 btnAddActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 2;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(btnAdd, gridBagConstraints);
 
         btnDelete.setBackground(UIConstants.BUTTON_COLOR_BG);
         btnDelete.setFont(UIConstants.DEFAULT_FONT);
@@ -239,12 +199,6 @@ public class OrderView extends javax.swing.JPanel {
                 btnDeleteActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 3;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(btnDelete, gridBagConstraints);
 
         btnUpdate.setBackground(UIConstants.BUTTON_COLOR_BG);
         btnUpdate.setFont(UIConstants.DEFAULT_FONT);
@@ -259,14 +213,78 @@ public class OrderView extends javax.swing.JPanel {
                 btnUpdateActionPerformed(evt);
             }
         });
-        gridBagConstraints = new java.awt.GridBagConstraints();
-        gridBagConstraints.gridx = 4;
-        gridBagConstraints.gridy = 3;
-        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
-        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
-        pnText.add(btnUpdate, gridBagConstraints);
 
-        pnContent.add(pnText, java.awt.BorderLayout.NORTH);
+        txtSearch.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtSearchActionPerformed(evt);
+            }
+        });
+
+        btnSearch.setText("Tìm kiếm");
+        btnSearch.setToolTipText("");
+
+        javax.swing.GroupLayout pnTextLayout = new javax.swing.GroupLayout(pnText);
+        pnText.setLayout(pnTextLayout);
+        pnTextLayout.setHorizontalGroup(
+            pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnTextLayout.createSequentialGroup()
+                .addGap(8, 8, 8)
+                .addGroup(pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblDanhMuc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnTextLayout.createSequentialGroup()
+                        .addComponent(lblTenSP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(160, 160, 160)
+                        .addComponent(lblSoLuong, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(pnTextLayout.createSequentialGroup()
+                        .addGroup(pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addGroup(pnTextLayout.createSequentialGroup()
+                                .addComponent(cbCategories, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtSearch))
+                            .addGroup(pnTextLayout.createSequentialGroup()
+                                .addComponent(cbProducts, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(10, 10, 10)
+                                .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGroup(pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(pnTextLayout.createSequentialGroup()
+                                .addGap(10, 10, 10)
+                                .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnTextLayout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(btnSearch, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addGap(10, 10, 10)
+                        .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(10, 10, 10)
+                        .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+        );
+        pnTextLayout.setVerticalGroup(
+            pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnTextLayout.createSequentialGroup()
+                .addGap(12, 12, 12)
+                .addComponent(lblDanhMuc, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(10, 10, 10)
+                .addGroup(pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(cbCategories, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnTextLayout.createSequentialGroup()
+                        .addGap(1, 1, 1)
+                        .addComponent(txtSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 28, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnSearch, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblTenSP, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblSoLuong, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(pnTextLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(cbProducts, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(pnTextLayout.createSequentialGroup()
+                        .addGap(2, 2, 2)
+                        .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(btnAdd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnDelete, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnUpdate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+        );
+
+        pnContent.add(pnText, java.awt.BorderLayout.PAGE_START);
 
         jScrollPane2.setMaximumSize(new java.awt.Dimension(942, 370));
         jScrollPane2.setMinimumSize(new java.awt.Dimension(0, 0));
@@ -407,7 +425,6 @@ public class OrderView extends javax.swing.JPanel {
         txtNote.setFont(UIConstants.DEFAULT_FONT);
         txtNote.setForeground(UIConstants.TEXT_COLOR);
         txtNote.setMaximumSize(new java.awt.Dimension(250, 50));
-        txtNote.setMinimumSize(new java.awt.Dimension(0, 0));
         txtNote.setName("txtNote"); // NOI18N
         txtNote.setPreferredSize(new java.awt.Dimension(250, 50));
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -592,6 +609,10 @@ public class OrderView extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_cbCategoriesActionPerformed
 
+    private void txtSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtSearchActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtSearchActionPerformed
+
     public void loadData(int orderid) {
         this.orderId = orderid;
         if (orderid <= 0) {
@@ -759,11 +780,25 @@ public class OrderView extends javax.swing.JPanel {
     public JButton getBtnUpdate() {
         return btnUpdateOrder;
     }
+
+    public JButton getBtnSearch() {
+        return btnSearch;
+    }
+
+    public String getTxtSearch() {
+        return txtSearch.getText().trim();
+    }
+    
+    public JComboBox getCbProduct(){
+        return cbProducts;
+    }
+    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnAddOrder;
     private javax.swing.JButton btnCreateInvoice;
     private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSearch;
     private javax.swing.JButton btnUpdate;
     private javax.swing.JButton btnUpdateOrder;
     private javax.swing.JComboBox<Object> cbCategories;
@@ -786,5 +821,6 @@ public class OrderView extends javax.swing.JPanel {
     private java.awt.TextArea txtNote;
     private javax.swing.JTextField txtPhone;
     private javax.swing.JTextField txtQuantity;
+    private javax.swing.JTextField txtSearch;
     // End of variables declaration//GEN-END:variables
 }

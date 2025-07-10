@@ -123,7 +123,7 @@ public class OrderDAO {
             sql.append(" AND o.orderId = ?");
         }
         if (phone != null && !phone.trim().isEmpty()) {
-            sql.append(" AND c.phone = ?");
+            sql.append(" AND c.phone LIKE ?");
         }
 
         try (Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
@@ -146,7 +146,7 @@ public class OrderDAO {
                 stmt.setInt(index++, Integer.parseInt(orderId.trim()));
             }
             if (phone != null && !phone.trim().isEmpty()) {
-                stmt.setString(index++, phone.trim());
+                stmt.setString(index++, "%" + phone.trim() + "%");
             }
 
             ResultSet rs = stmt.executeQuery();

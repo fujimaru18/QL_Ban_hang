@@ -251,19 +251,25 @@ public class ProductDAO {
         return list;
     }
 
-    public List<String> getAllProductNames(String input) {
-        List<String> list = new ArrayList<>();
-        String sql = "SELECT productName FROM products WHERE productName LIKE ?";
+    public List<Product> getAllProductNames(String input) {
+        List<Product> list = new ArrayList<>();
+        String sql = "SELECT productId, productName, salePrice, categoryId FROM products WHERE productName LIKE ? AND stockQuantity > 0 AND status = 0";
 
         try (Connection conn = DBConnection.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql)) {
 
-            stmt.setString(1, "%" + input + "%");  // ✅ đặt dấu % ở trong giá trị, không phải trong SQL string
+            stmt.setString(1, "%" + input + "%");  
 
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
-                String name = rs.getString("productName"); // ✅ cột phải đúng tên trong DB
-                list.add(name);
+                Product product = new Product();
+                product.setproductId(rs.getInt("productId"));
+                product.setName(rs.getString("productName"));
+                product.setSalePrice(rs.getInt("salePrice"));
+                Category category = new Category();
+                category.setcategoryId(rs.getInt("categoryId"));
+                product.setCategoryId(category);
+                list.add(product);
             }
         } catch (Exception e) {
             e.printStackTrace();
