@@ -12,10 +12,8 @@ import java.awt.Font;
 import java.awt.GridLayout;
 
 import javax.swing.*;
-import javax.swing.event.TableModelEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
-import java.sql.SQLException;
 import java.util.*;
 
 public class ImportReceiptView extends JPanel {

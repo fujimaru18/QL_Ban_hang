@@ -19,12 +19,16 @@ import Service.InvoiceService;
 import Service.OrderService;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
-import java.awt.Font;
+import java.awt.Dimension;
 import java.awt.Image;
+import java.awt.event.ComponentAdapter;
+import java.awt.event.ComponentEvent;
 import javax.swing.ImageIcon;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import util.Constants.UIConstants;
 import view.UserAccountView;
 
 public class Home extends javax.swing.JFrame {
@@ -65,6 +69,7 @@ public class Home extends javax.swing.JFrame {
     public Home(User user) {
         this.currentUser = user;
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        setBackground(UIConstants.PANEL_BG);
         setUndecorated(true);
         initComponents();
         setLocationRelativeTo(null);
@@ -81,6 +86,15 @@ public class Home extends javax.swing.JFrame {
     public void phanQuyen() {
         if (!"Admin".equalsIgnoreCase(currentUser.getRole())) {
             accountItem.setEnabled(false);
+            categoryView.getBtnThem().setEnabled(false);
+            categoryView.getBtnSua().setEnabled(false);
+            categoryView.getBtnXoa().setEnabled(false);
+            productView.getBtnThem().setEnabled(false);
+            productView.getBtnSua().setEnabled(false);
+            productView.getBtnXoa().setEnabled(false);
+            supplierView.getBtnAdd().setEnabled(false);
+            supplierView.getBtnUpdate().setEnabled(false);
+            supplierView.getBtnDelete().setEnabled(false);
         }
     }
 
@@ -90,15 +104,52 @@ public class Home extends javax.swing.JFrame {
         Image scaled = img.getScaledInstance(lblAvatar.getWidth(), lblAvatar.getHeight(), Image.SCALE_SMOOTH);
         lblAvatar.setIcon(new ImageIcon(scaled));
         lblNameUser.setText(currentUser.getFullName());
+        lblRole.setText(currentUser.getRole());
     }
 
     public void initMainPanel() {
         cardLayout = (CardLayout) mainPanel.getLayout();
         JPanel welcomePanel = new JPanel(new BorderLayout());
-        JLabel welcomeLabel = new JLabel("Chào mừng đến với hệ thống quản lý", JLabel.CENTER);
-        welcomeLabel.setFont(new Font("Arial", Font.BOLD, 20));
-        welcomePanel.add(welcomeLabel, BorderLayout.CENTER);
-        mainPanel.add(welcomePanel, "welcome");
+        welcomePanel.setBorder(UIConstants.PANEL_PADDING);
+        welcomePanel.setBackground(UIConstants.PANEL_BG);
+        welcomePanel.setPreferredSize(new Dimension(942, 770));
+        JPanel panelTren = new JPanel();
+        panelTren.setPreferredSize(new Dimension(942, 40)); // Chiều cao cố định
+
+        JLabel lblTitle = new JLabel("TRANG CHỦ", SwingConstants.CENTER);
+        lblTitle.setFont(UIConstants.TITLE_FONT);
+        lblTitle.setForeground(UIConstants.TEXT_COLOR);
+        lblTitle.setBackground(UIConstants.TITLE_COLOR_BG);
+        lblTitle.setOpaque(true);
+        panelTren.setLayout(new BorderLayout());
+        panelTren.add(lblTitle, BorderLayout.CENTER);
+        
+        JPanel panelDuoi = new JPanel(null); // null layout để định vị ảnh
+        panelDuoi.setPreferredSize(new Dimension(942, 730)); // Chiều cao cố định
+        ImageIcon icon = new ImageIcon(getClass().getResource("/Images/main.jpg"));
+        Image originalImage = icon.getImage();
+
+        panelDuoi.addComponentListener(new ComponentAdapter() {
+            @Override
+            public void componentResized(ComponentEvent e) {
+                int w = panelDuoi.getWidth();
+                int h = panelDuoi.getHeight();
+                if (w > 0 && h > 0) {
+                    panelDuoi.removeAll();
+
+                    Image scaledImage = originalImage.getScaledInstance(w, h, Image.SCALE_SMOOTH);
+                    JLabel imageLabel = new JLabel(new ImageIcon(scaledImage));
+                    imageLabel.setBounds(0, 0, w, h);
+                    panelDuoi.add(imageLabel);
+                    panelDuoi.repaint();
+                }
+            }
+        });
+        welcomePanel.add(panelTren, BorderLayout.NORTH);
+        welcomePanel.add(panelDuoi, BorderLayout.CENTER);
+
+        mainPanel.add(welcomePanel, "Welcome");
+        mainPanel.setBackground(UIConstants.PANEL_BG);
 
         userAccountView = new UserAccountView();
         categoryView = new CategoryView();
@@ -158,12 +209,15 @@ public class Home extends javax.swing.JFrame {
 
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
+        pnContent = new javax.swing.JPanel();
         sidePanel = new javax.swing.JPanel();
         lblAvatar = new javax.swing.JLabel();
         lblNameUser = new javax.swing.JLabel();
         btnLogOut = new javax.swing.JButton();
+        lblRole = new javax.swing.JLabel();
         mainPanel = new javax.swing.JPanel();
         jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu2 = new javax.swing.JMenu();
         managementMenu = new javax.swing.JMenu();
         danhMucItem = new javax.swing.JMenuItem();
         suppliersItem = new javax.swing.JMenuItem();
@@ -174,59 +228,97 @@ public class Home extends javax.swing.JFrame {
         importReceiptItem = new javax.swing.JMenuItem();
         donHangItem = new javax.swing.JMenuItem();
         customerMenu = new javax.swing.JMenu();
-        customerItem = new javax.swing.JMenuItem();
         InvoiceMenu = new javax.swing.JMenu();
-        hoaDonItem = new javax.swing.JMenuItem();
         ThongKeMenu = new javax.swing.JMenu();
-        ThongKeItem = new javax.swing.JMenuItem();
 
         jMenu1.setText("jMenu1");
 
         jMenuItem1.setText("jMenuItem1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setCursor(UIConstants.SHARED_CURSOR);
         setMinimumSize(new java.awt.Dimension(1000, 800));
+        setPreferredSize(new java.awt.Dimension(1100, 800));
+        getContentPane().setLayout(new java.awt.FlowLayout());
 
+        pnContent.setLayout(new java.awt.BorderLayout());
+
+        sidePanel.setBackground(UIConstants.PANEL_BG);
         sidePanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        sidePanel.setPreferredSize(new java.awt.Dimension(158, 770));
 
-        lblNameUser.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        lblNameUser.setFont(UIConstants.TITLE_FONT);
+        lblNameUser.setForeground(UIConstants.TEXT_COLOR);
         lblNameUser.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNameUser.setText("Tên người dùng");
         lblNameUser.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
 
+        btnLogOut.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnLogOut.setFont(UIConstants.DEFAULT_FONT);
+        btnLogOut.setForeground(UIConstants.TEXT_COLOR);
         btnLogOut.setText("Đăng xuất");
+        btnLogOut.setFocusPainted(false);
+        btnLogOut.setMaximumSize(new java.awt.Dimension(100, 23));
+        btnLogOut.setMinimumSize(new java.awt.Dimension(0, 0));
+        btnLogOut.setPreferredSize(new java.awt.Dimension(100, 35));
         btnLogOut.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnLogOutActionPerformed(evt);
             }
         });
 
+        lblRole.setFont(UIConstants.TITLE_FONT);
+        lblRole.setForeground(UIConstants.TEXT_COLOR);
+        lblRole.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRole.setText("Tên vai trò");
+        lblRole.setToolTipText("");
+
         javax.swing.GroupLayout sidePanelLayout = new javax.swing.GroupLayout(sidePanel);
         sidePanel.setLayout(sidePanelLayout);
         sidePanelLayout.setHorizontalGroup(
             sidePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(sidePanelLayout.createSequentialGroup()
-                .addGroup(sidePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblAvatar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblNameUser, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addComponent(lblAvatar, javax.swing.GroupLayout.PREFERRED_SIZE, 156, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(0, 0, Short.MAX_VALUE))
             .addGroup(sidePanelLayout.createSequentialGroup()
                 .addGap(30, 30, 30)
-                .addComponent(btnLogOut)
+                .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+            .addComponent(lblNameUser, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(lblRole, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         sidePanelLayout.setVerticalGroup(
             sidePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(sidePanelLayout.createSequentialGroup()
                 .addComponent(lblAvatar, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
+                .addComponent(lblRole)
+                .addGap(5, 5, 5)
                 .addComponent(lblNameUser)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 584, Short.MAX_VALUE)
-                .addComponent(btnLogOut)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 552, Short.MAX_VALUE)
+                .addComponent(btnLogOut, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
+        pnContent.add(sidePanel, java.awt.BorderLayout.WEST);
+
+        mainPanel.setBackground(UIConstants.PANEL_BG);
+        mainPanel.setPreferredSize(new java.awt.Dimension(942, 770));
         mainPanel.setLayout(new java.awt.CardLayout());
+        pnContent.add(mainPanel, java.awt.BorderLayout.CENTER);
+
+        getContentPane().add(pnContent);
+
+        jMenuBar1.setMaximumSize(new java.awt.Dimension(1000, 30));
+        jMenuBar1.setPreferredSize(new java.awt.Dimension(1000, 30));
+
+        jMenu2.setText("Trang chủ");
+        jMenu2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                HomeMouseClicked(evt);
+            }
+        });
+        jMenuBar1.add(jMenu2);
 
         managementMenu.setText("Quản lý");
 
@@ -300,61 +392,30 @@ public class Home extends javax.swing.JFrame {
         jMenuBar1.add(productManagementMenu);
 
         customerMenu.setText("Khách hàng");
-
-        customerItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_8, java.awt.event.InputEvent.ALT_DOWN_MASK));
-        customerItem.setText("Danh sách");
-        customerItem.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                customerItemActionPerformed(evt);
+        customerMenu.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                customerMenuMouseClicked(evt);
             }
         });
-        customerMenu.add(customerItem);
-
         jMenuBar1.add(customerMenu);
 
         InvoiceMenu.setText("Hóa đơn");
-
-        hoaDonItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_9, java.awt.event.InputEvent.ALT_DOWN_MASK));
-        hoaDonItem.setText("Lịch sử hóa đơn");
-        hoaDonItem.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                hoaDonItemActionPerformed(evt);
+        InvoiceMenu.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                InvoiceMenuMouseClicked(evt);
             }
         });
-        InvoiceMenu.add(hoaDonItem);
-
         jMenuBar1.add(InvoiceMenu);
 
         ThongKeMenu.setText("Thống kê");
-
-        ThongKeItem.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_0, java.awt.event.InputEvent.ALT_DOWN_MASK));
-        ThongKeItem.setText("Thống kê");
-        ThongKeItem.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                ThongKeItemActionPerformed(evt);
+        ThongKeMenu.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                ThongKeMenuMouseClicked(evt);
             }
         });
-        ThongKeMenu.add(ThongKeItem);
-
         jMenuBar1.add(ThongKeMenu);
 
         setJMenuBar(jMenuBar1);
-
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addComponent(sidePanel, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(mainPanel, javax.swing.GroupLayout.PREFERRED_SIZE, 1000, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(sidePanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-            .addComponent(mainPanel, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-        );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -400,23 +461,6 @@ public class Home extends javax.swing.JFrame {
         showPanel("Order");
     }//GEN-LAST:event_donHangItemActionPerformed
 
-    private void customerItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_customerItemActionPerformed
-        // TODO add your handling code here:
-        customerView.loadData();
-        showPanel("Customer");
-    }//GEN-LAST:event_customerItemActionPerformed
-
-    private void hoaDonItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_hoaDonItemActionPerformed
-        // TODO add your handling code here:
-        manageInvoiceView.loadData();
-        showPanel("HoaDon");
-    }//GEN-LAST:event_hoaDonItemActionPerformed
-
-    private void ThongKeItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ThongKeItemActionPerformed
-        // TODO add your handling code here:
-        showPanel("Thống kê");
-    }//GEN-LAST:event_ThongKeItemActionPerformed
-
     private void btnLogOutActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogOutActionPerformed
         // TODO add your handling code here:
         int confirm = JOptionPane.showConfirmDialog(null, "Bạn có chắc chắn muốn đăng xuất?", "Xác nhận", JOptionPane.YES_NO_OPTION);
@@ -426,27 +470,47 @@ public class Home extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnLogOutActionPerformed
 
+    private void HomeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_HomeMouseClicked
+        // TODO add your handling code here:
+        showPanel("Welcome");
+    }//GEN-LAST:event_HomeMouseClicked
+
+    private void customerMenuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_customerMenuMouseClicked
+        customerView.loadData();
+        showPanel("Customer");        // TODO add your handling code here:
+    }//GEN-LAST:event_customerMenuMouseClicked
+
+    private void InvoiceMenuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_InvoiceMenuMouseClicked
+        manageInvoiceView.loadData();
+        showPanel("HoaDon");
+        // TODO add your handling code here:
+    }//GEN-LAST:event_InvoiceMenuMouseClicked
+
+    private void ThongKeMenuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ThongKeMenuMouseClicked
+        showPanel("Thống kê");        // TODO add your handling code here:
+    }//GEN-LAST:event_ThongKeMenuMouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JMenu InvoiceMenu;
-    private javax.swing.JMenuItem ThongKeItem;
     private javax.swing.JMenu ThongKeMenu;
     private javax.swing.JMenuItem accountItem;
     private javax.swing.JButton btnLogOut;
-    private javax.swing.JMenuItem customerItem;
     private javax.swing.JMenu customerMenu;
     private javax.swing.JMenuItem danhMucItem;
     private javax.swing.JMenuItem donHangItem;
-    private javax.swing.JMenuItem hoaDonItem;
     private javax.swing.JMenuItem importReceiptItem;
     private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
     private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JMenuItem jMenuItem1;
     private javax.swing.JLabel lblAvatar;
     private javax.swing.JLabel lblNameUser;
+    private javax.swing.JLabel lblRole;
     private javax.swing.JPanel mainPanel;
     private javax.swing.JMenuItem manageOrderItem;
     private javax.swing.JMenu managementMenu;
+    private javax.swing.JPanel pnContent;
     private javax.swing.JMenu productManagementMenu;
     private javax.swing.JMenuItem sanPhamItem;
     private javax.swing.JPanel sidePanel;

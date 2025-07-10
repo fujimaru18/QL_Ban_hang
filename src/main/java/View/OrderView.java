@@ -24,6 +24,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.table.DefaultTableModel;
+import util.Constants.UIConstants;
 
 public class OrderView extends javax.swing.JPanel {
 
@@ -46,6 +47,8 @@ public class OrderView extends javax.swing.JPanel {
         setCbCate();
         loadData(orderId);
         System.out.println(orderId);
+        tbCartItem.getTableHeader().setFont(UIConstants.DEFAULT_FONT);
+        tbCartItem.getTableHeader().setBackground(UIConstants.TABLE_HEADER_BG);
     }
 
     /**
@@ -56,62 +59,220 @@ public class OrderView extends javax.swing.JPanel {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        btnAddOrder = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        lblTittle = new javax.swing.JLabel();
+        pnContent = new javax.swing.JPanel();
+        pnText = new javax.swing.JPanel();
+        lblDanhMuc = new javax.swing.JLabel();
         cbProducts = new javax.swing.JComboBox<>();
+        lblTenSP = new javax.swing.JLabel();
+        cbCategories = new javax.swing.JComboBox<>();
+        lblSoLuong = new javax.swing.JLabel();
         txtQuantity = new javax.swing.JTextField();
         btnAdd = new javax.swing.JButton();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        tbCartItem = new javax.swing.JTable();
-        btnCreateInvoice = new javax.swing.JButton();
-        jLabel7 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
         btnDelete = new javax.swing.JButton();
         btnUpdate = new javax.swing.JButton();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tbCartItem = new javax.swing.JTable();
+        pnBottom = new javax.swing.JPanel();
+        lblTenKH = new javax.swing.JLabel();
         txtNameCustomer = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
+        lblSĐT = new javax.swing.JLabel();
         txtPhone = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
+        lblDiaChi = new javax.swing.JLabel();
         txtAddress = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
+        lblNote = new javax.swing.JLabel();
         txtNote = new java.awt.TextArea();
+        btnCreateInvoice = new javax.swing.JButton();
         btnUpdateOrder = new javax.swing.JButton();
-        jLabel6 = new javax.swing.JLabel();
-        cbCategories = new javax.swing.JComboBox<>();
+        btnAddOrder = new javax.swing.JButton();
 
-        btnAddOrder.setLabel("Tạo đơn hàng");
-        btnAddOrder.setName("btnOrder"); // NOI18N
-        btnAddOrder.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnAddOrderActionPerformed(evt);
-            }
-        });
+        setBackground(UIConstants.PANEL_BG);
+        setBorder(UIConstants.PANEL_PADDING);
+        setMaximumSize(new java.awt.Dimension(942, 770));
+        setMinimumSize(new java.awt.Dimension(0, 0));
+        setPreferredSize(new java.awt.Dimension(942, 770));
+        setLayout(new java.awt.BorderLayout());
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(255, 51, 51));
-        jLabel1.setText("Đơn hàng");
-        jLabel1.setName(""); // NOI18N
+        lblTittle.setBackground(UIConstants.TITLE_COLOR_BG);
+        lblTittle.setFont(UIConstants.TITLE_FONT);
+        lblTittle.setForeground(UIConstants.TEXT_COLOR);
+        lblTittle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTittle.setText("ĐƠN HÀNG");
+        lblTittle.setMaximumSize(new java.awt.Dimension(942, 40));
+        lblTittle.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblTittle.setName(""); // NOI18N
+        lblTittle.setOpaque(true);
+        lblTittle.setPreferredSize(new java.awt.Dimension(942, 40));
+        add(lblTittle, java.awt.BorderLayout.NORTH);
 
+        pnContent.setBackground(UIConstants.PANEL_BG);
+        pnContent.setMaximumSize(new java.awt.Dimension(942, 730));
+        pnContent.setMinimumSize(new java.awt.Dimension(0, 0));
+        pnContent.setPreferredSize(new java.awt.Dimension(942, 730));
+        pnContent.setLayout(new java.awt.BorderLayout());
+
+        pnText.setBackground(UIConstants.PANEL_BG);
+        pnText.setMaximumSize(new java.awt.Dimension(942, 160));
+        pnText.setPreferredSize(new java.awt.Dimension(942, 160));
+        pnText.setLayout(new java.awt.GridBagLayout());
+
+        lblDanhMuc.setFont(UIConstants.DEFAULT_FONT);
+        lblDanhMuc.setForeground(UIConstants.TEXT_COLOR);
+        lblDanhMuc.setText("Danh mục: ");
+        lblDanhMuc.setMaximumSize(new java.awt.Dimension(100, 25));
+        lblDanhMuc.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblDanhMuc.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(lblDanhMuc, gridBagConstraints);
+
+        cbProducts.setFont(UIConstants.DEFAULT_FONT);
+        cbProducts.setForeground(UIConstants.TEXT_COLOR);
+        cbProducts.setMaximumSize(new java.awt.Dimension(250, 25));
+        cbProducts.setMinimumSize(new java.awt.Dimension(0, 0));
         cbProducts.setName("cbProducts"); // NOI18N
+        cbProducts.setPreferredSize(new java.awt.Dimension(250, 25));
         cbProducts.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 cbProductsActionPerformed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(cbProducts, gridBagConstraints);
 
+        lblTenSP.setFont(UIConstants.DEFAULT_FONT);
+        lblTenSP.setForeground(UIConstants.TEXT_COLOR);
+        lblTenSP.setText("Tên sản phẩm: ");
+        lblTenSP.setMaximumSize(new java.awt.Dimension(100, 25));
+        lblTenSP.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblTenSP.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(lblTenSP, gridBagConstraints);
+
+        cbCategories.setFont(UIConstants.DEFAULT_FONT);
+        cbCategories.setForeground(UIConstants.TEXT_COLOR);
+        cbCategories.setLightWeightPopupEnabled(false);
+        cbCategories.setMaximumSize(new java.awt.Dimension(250, 25));
+        cbCategories.setMinimumSize(new java.awt.Dimension(0, 0));
+        cbCategories.setPreferredSize(new java.awt.Dimension(250, 25));
+        cbCategories.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                cbCategoriesActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(cbCategories, gridBagConstraints);
+
+        lblSoLuong.setFont(UIConstants.DEFAULT_FONT);
+        lblSoLuong.setForeground(UIConstants.TEXT_COLOR);
+        lblSoLuong.setText("Số lượng: ");
+        lblSoLuong.setMaximumSize(new java.awt.Dimension(100, 25));
+        lblSoLuong.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblSoLuong.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(lblSoLuong, gridBagConstraints);
+
+        txtQuantity.setFont(UIConstants.DEFAULT_FONT);
+        txtQuantity.setForeground(UIConstants.TEXT_COLOR);
+        txtQuantity.setMaximumSize(new java.awt.Dimension(250, 25));
+        txtQuantity.setMinimumSize(new java.awt.Dimension(0, 0));
         txtQuantity.setName("txtQuantity"); // NOI18N
+        txtQuantity.setPreferredSize(new java.awt.Dimension(250, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(txtQuantity, gridBagConstraints);
 
+        btnAdd.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnAdd.setFont(UIConstants.DEFAULT_FONT);
+        btnAdd.setForeground(UIConstants.TEXT_COLOR);
+        btnAdd.setFocusPainted(false);
         btnAdd.setLabel("Thêm");
+        btnAdd.setMaximumSize(new java.awt.Dimension(100, 30));
+        btnAdd.setMinimumSize(new java.awt.Dimension(0, 0));
         btnAdd.setName("btnAdd"); // NOI18N
+        btnAdd.setPreferredSize(new java.awt.Dimension(100, 30));
         btnAdd.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnAddActionPerformed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(btnAdd, gridBagConstraints);
 
+        btnDelete.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnDelete.setFont(UIConstants.DEFAULT_FONT);
+        btnDelete.setForeground(UIConstants.TEXT_COLOR);
+        btnDelete.setText("Xóa");
+        btnDelete.setFocusPainted(false);
+        btnDelete.setMaximumSize(new java.awt.Dimension(100, 30));
+        btnDelete.setMinimumSize(new java.awt.Dimension(0, 0));
+        btnDelete.setPreferredSize(new java.awt.Dimension(100, 30));
+        btnDelete.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnDeleteActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 3;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(btnDelete, gridBagConstraints);
+
+        btnUpdate.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnUpdate.setFont(UIConstants.DEFAULT_FONT);
+        btnUpdate.setForeground(UIConstants.TEXT_COLOR);
+        btnUpdate.setText("Sửa");
+        btnUpdate.setFocusPainted(false);
+        btnUpdate.setMaximumSize(new java.awt.Dimension(100, 30));
+        btnUpdate.setMinimumSize(new java.awt.Dimension(0, 0));
+        btnUpdate.setPreferredSize(new java.awt.Dimension(100, 30));
+        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnUpdateActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 4;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnText.add(btnUpdate, gridBagConstraints);
+
+        pnContent.add(pnText, java.awt.BorderLayout.NORTH);
+
+        jScrollPane2.setMaximumSize(new java.awt.Dimension(942, 370));
+        jScrollPane2.setMinimumSize(new java.awt.Dimension(0, 0));
+        jScrollPane2.setPreferredSize(new java.awt.Dimension(942, 370));
+
+        tbCartItem.setFont(UIConstants.DEFAULT_FONT);
         tbCartItem.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
 
@@ -119,197 +280,207 @@ public class OrderView extends javax.swing.JPanel {
             new String [] {
                 "STT", "Mã sản phẩm", "Tên sản phẩm", "Số lượng", "Giá"
             }
-        ));
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
         tbCartItem.setCellSelectionEnabled(true);
         tbCartItem.setFocusTraversalPolicyProvider(true);
         tbCartItem.setInheritsPopupMenu(true);
+        tbCartItem.setMaximumSize(new java.awt.Dimension(942, 370));
+        tbCartItem.setMinimumSize(new java.awt.Dimension(0, 0));
         tbCartItem.setName("TBCartItem"); // NOI18N
+        tbCartItem.setPreferredSize(new java.awt.Dimension(942, 370));
+        tbCartItem.setRowHeight(UIConstants.TABLE_ROW_HEIGHT);
         tbCartItem.setShowHorizontalLines(true);
+        tbCartItem.getTableHeader().setReorderingAllowed(false);
         jScrollPane2.setViewportView(tbCartItem);
 
-        btnCreateInvoice.setText("Tạo hóa đơn");
-        btnCreateInvoice.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnCreateInvoiceActionPerformed(evt);
-            }
-        });
+        pnContent.add(jScrollPane2, java.awt.BorderLayout.CENTER);
 
-        jLabel7.setText("Tên sản phẩm: ");
+        pnBottom.setMaximumSize(new java.awt.Dimension(942, 200));
+        pnBottom.setPreferredSize(new java.awt.Dimension(942, 200));
+        pnBottom.setLayout(new java.awt.GridBagLayout());
 
-        jLabel8.setText("Số lượng: ");
+        lblTenKH.setFont(UIConstants.DEFAULT_FONT);
+        lblTenKH.setForeground(UIConstants.TEXT_COLOR);
+        lblTenKH.setText("Tên khách: ");
+        lblTenKH.setMaximumSize(new java.awt.Dimension(100, 25));
+        lblTenKH.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblTenKH.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(lblTenKH, gridBagConstraints);
 
-        btnDelete.setText("Xóa");
-        btnDelete.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnDeleteActionPerformed(evt);
-            }
-        });
-
-        btnUpdate.setText("Sửa");
-        btnUpdate.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnUpdateActionPerformed(evt);
-            }
-        });
-
-        jLabel2.setText("Tên khách hàng: ");
-
+        txtNameCustomer.setFont(UIConstants.DEFAULT_FONT);
+        txtNameCustomer.setForeground(UIConstants.TEXT_COLOR);
+        txtNameCustomer.setMaximumSize(new java.awt.Dimension(250, 25));
+        txtNameCustomer.setMinimumSize(new java.awt.Dimension(0, 0));
         txtNameCustomer.setName("txtNameCustomer"); // NOI18N
+        txtNameCustomer.setPreferredSize(new java.awt.Dimension(250, 25));
         txtNameCustomer.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 txtNameCustomerActionPerformed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(txtNameCustomer, gridBagConstraints);
 
-        jLabel3.setText("Số điện thoại: ");
+        lblSĐT.setFont(UIConstants.DEFAULT_FONT);
+        lblSĐT.setForeground(UIConstants.TEXT_COLOR);
+        lblSĐT.setText("Số điện thoại: ");
+        lblSĐT.setMaximumSize(new java.awt.Dimension(100, 25));
+        lblSĐT.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblSĐT.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(lblSĐT, gridBagConstraints);
 
+        txtPhone.setFont(UIConstants.DEFAULT_FONT);
+        txtPhone.setForeground(UIConstants.TEXT_COLOR);
+        txtPhone.setMaximumSize(new java.awt.Dimension(250, 25));
+        txtPhone.setMinimumSize(new java.awt.Dimension(0, 0));
         txtPhone.setName("txtPhone"); // NOI18N
+        txtPhone.setPreferredSize(new java.awt.Dimension(250, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(txtPhone, gridBagConstraints);
 
-        jLabel4.setText("Địa chỉ:");
+        lblDiaChi.setFont(UIConstants.DEFAULT_FONT);
+        lblDiaChi.setForeground(UIConstants.TEXT_COLOR);
+        lblDiaChi.setText("Địa chỉ:");
+        lblDiaChi.setMaximumSize(new java.awt.Dimension(100, 25));
+        lblDiaChi.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblDiaChi.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(lblDiaChi, gridBagConstraints);
 
+        txtAddress.setFont(UIConstants.DEFAULT_FONT);
+        txtAddress.setForeground(UIConstants.TEXT_COLOR);
+        txtAddress.setMaximumSize(new java.awt.Dimension(250, 25));
+        txtAddress.setMinimumSize(new java.awt.Dimension(0, 0));
         txtAddress.setName("txtAddress"); // NOI18N
+        txtAddress.setPreferredSize(new java.awt.Dimension(250, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(txtAddress, gridBagConstraints);
 
-        jLabel5.setText("Ghi chú: ");
+        lblNote.setFont(UIConstants.DEFAULT_FONT);
+        lblNote.setForeground(UIConstants.TEXT_COLOR);
+        lblNote.setText("Ghi chú: ");
+        lblNote.setMaximumSize(new java.awt.Dimension(100, 25));
+        lblNote.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblNote.setName(""); // NOI18N
+        lblNote.setPreferredSize(new java.awt.Dimension(100, 25));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(lblNote, gridBagConstraints);
 
+        txtNote.setFont(UIConstants.DEFAULT_FONT);
+        txtNote.setForeground(UIConstants.TEXT_COLOR);
+        txtNote.setMaximumSize(new java.awt.Dimension(250, 50));
+        txtNote.setMinimumSize(new java.awt.Dimension(0, 0));
         txtNote.setName("txtNote"); // NOI18N
+        txtNote.setPreferredSize(new java.awt.Dimension(250, 50));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 3;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(txtNote, gridBagConstraints);
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(30, 30, 30)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel5))
-                        .addGap(61, 61, 61)
-                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(txtNote, javax.swing.GroupLayout.PREFERRED_SIZE, 286, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(jPanel1Layout.createSequentialGroup()
-                        .addComponent(jLabel2)
-                        .addGap(18, 18, 18)
-                        .addComponent(txtNameCustomer, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(77, Short.MAX_VALUE))
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(20, 20, 20)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtNameCustomer, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 22, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtAddress, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel4))
-                .addGap(18, 18, 18)
-                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(txtNote, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5))
-                .addGap(21, 21, 21))
-        );
+        btnCreateInvoice.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnCreateInvoice.setFont(UIConstants.DEFAULT_FONT);
+        btnCreateInvoice.setForeground(UIConstants.TEXT_COLOR);
+        btnCreateInvoice.setText("Tạo hóa đơn");
+        btnCreateInvoice.setFocusPainted(false);
+        btnCreateInvoice.setMaximumSize(new java.awt.Dimension(150, 35));
+        btnCreateInvoice.setMinimumSize(new java.awt.Dimension(0, 0));
+        btnCreateInvoice.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnCreateInvoice.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCreateInvoiceActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 2;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(btnCreateInvoice, gridBagConstraints);
 
+        btnUpdateOrder.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnUpdateOrder.setFont(UIConstants.DEFAULT_FONT);
+        btnUpdateOrder.setForeground(UIConstants.TEXT_COLOR);
         btnUpdateOrder.setText("Cập nhật");
+        btnUpdateOrder.setFocusPainted(false);
+        btnUpdateOrder.setMaximumSize(new java.awt.Dimension(150, 35));
+        btnUpdateOrder.setMinimumSize(new java.awt.Dimension(0, 0));
+        btnUpdateOrder.setPreferredSize(new java.awt.Dimension(150, 35));
         btnUpdateOrder.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnUpdateOrderActionPerformed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(btnUpdateOrder, gridBagConstraints);
 
-        jLabel6.setText("Danh mục: ");
-
-        cbCategories.addActionListener(new java.awt.event.ActionListener() {
+        btnAddOrder.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnAddOrder.setFont(UIConstants.DEFAULT_FONT);
+        btnAddOrder.setForeground(UIConstants.TEXT_COLOR);
+        btnAddOrder.setFocusPainted(false);
+        btnAddOrder.setLabel("Tạo đơn hàng");
+        btnAddOrder.setMaximumSize(new java.awt.Dimension(150, 35));
+        btnAddOrder.setMinimumSize(new java.awt.Dimension(0, 0));
+        btnAddOrder.setName("btnOrder"); // NOI18N
+        btnAddOrder.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnAddOrder.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                cbCategoriesActionPerformed(evt);
+                btnAddOrderActionPerformed(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 2;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnBottom.add(btnAddOrder, gridBagConstraints);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
-        this.setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(305, 305, 305)
-                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(98, 98, 98)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(178, 178, 178)
-                                .addComponent(btnUpdateOrder)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(btnCreateInvoice)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnAddOrder))
-                            .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
-                .addGap(0, 159, Short.MAX_VALUE))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(36, 36, 36)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(cbProducts, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(jLabel7)
-                            .addComponent(jLabel6)
-                            .addComponent(cbCategories, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(40, 40, 40)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel8)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(40, 40, 40)
-                                .addComponent(btnAdd)
-                                .addGap(18, 18, 18)
-                                .addComponent(btnDelete)
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                .addComponent(btnUpdate))))
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 654, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jLabel6)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(cbCategories, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel7)
-                    .addComponent(jLabel8))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(cbProducts, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtQuantity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnAdd)
-                    .addComponent(btnDelete)
-                    .addComponent(btnUpdate))
-                .addGap(29, 29, 29)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(btnAddOrder, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnCreateInvoice, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(btnUpdateOrder, javax.swing.GroupLayout.PREFERRED_SIZE, 33, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(30, Short.MAX_VALUE))
-        );
+        pnContent.add(pnBottom, java.awt.BorderLayout.SOUTH);
+
+        add(pnContent, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnAddOrderActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddOrderActionPerformed
@@ -373,8 +544,6 @@ public class OrderView extends javax.swing.JPanel {
         });
 
     }
-
-    
 
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
@@ -558,9 +727,6 @@ public class OrderView extends javax.swing.JPanel {
         return btnCreateInvoice;
     }
 
-  
-    
-    
     public void setCustomerInfo(CustomerModel customer) {
         txtNameCustomer.setText(customer.getName());
         txtPhone.setText(customer.getPhone());
@@ -602,16 +768,18 @@ public class OrderView extends javax.swing.JPanel {
     private javax.swing.JButton btnUpdateOrder;
     private javax.swing.JComboBox<Object> cbCategories;
     private javax.swing.JComboBox<Object> cbProducts;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JLabel lblDanhMuc;
+    private javax.swing.JLabel lblDiaChi;
+    private javax.swing.JLabel lblNote;
+    private javax.swing.JLabel lblSoLuong;
+    private javax.swing.JLabel lblSĐT;
+    private javax.swing.JLabel lblTenKH;
+    private javax.swing.JLabel lblTenSP;
+    private javax.swing.JLabel lblTittle;
+    private javax.swing.JPanel pnBottom;
+    private javax.swing.JPanel pnContent;
+    private javax.swing.JPanel pnText;
     private javax.swing.JTable tbCartItem;
     private javax.swing.JTextField txtAddress;
     private javax.swing.JTextField txtNameCustomer;

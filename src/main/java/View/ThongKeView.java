@@ -9,6 +9,7 @@ import DAO.ProductDAO;
 import java.sql.SQLException;
 import javax.swing.JPanel;
 import javax.swing.JOptionPane;
+import util.Constants.UIConstants;
 
 public class ThongKeView extends JPanel {
 
@@ -16,17 +17,20 @@ public class ThongKeView extends JPanel {
 
     public ThongKeView() {
         initUI();
+        setBackground(UIConstants.PANEL_BG);
+        setBorder(UIConstants.PANEL_PADDING);
     }
 
     private void initUI() {
         tabbedPane = new JTabbedPane();
-
         try {
             LowStockPanel lowStockPanel = new LowStockPanel();
+            lowStockPanel.setBackground(UIConstants.BUTTON_COLOR_BG);
             new LowStockController(lowStockPanel, new ProductDAO());
             tabbedPane.addTab("Tồn kho thấp", lowStockPanel);
 
             ProfitPanel profitPanel = new ProfitPanel();
+            profitPanel.setBackground(UIConstants.BUTTON_COLOR_BG);
             new ProfitController(profitPanel, new ProfitDAO());
             tabbedPane.addTab("Lợi nhuận", profitPanel);
 

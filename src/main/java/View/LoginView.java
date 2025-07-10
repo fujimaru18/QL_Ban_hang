@@ -5,6 +5,7 @@ import javax.swing.JOptionPane;
 import Controller.LoginController;
 import View.Menu;
 import Model.User;
+import util.Constants.UIConstants;
 
 public class LoginView extends javax.swing.JFrame {
 
@@ -13,6 +14,7 @@ public class LoginView extends javax.swing.JFrame {
     public LoginView() {
         initComponents();
         setLocationRelativeTo(null);
+        
     }
 
     public void clearTextField() {
@@ -24,49 +26,49 @@ public class LoginView extends javax.swing.JFrame {
     @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
+        java.awt.GridBagConstraints gridBagConstraints;
 
-        jLabel1 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        txtUserName = new javax.swing.JTextField();
-        btnLogin = new javax.swing.JButton();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
+        pnAll = new javax.swing.JPanel();
+        lblTittle = new javax.swing.JLabel();
+        pnContent = new javax.swing.JPanel();
         txtPassword = new javax.swing.JPasswordField();
+        txtUserName = new javax.swing.JTextField();
+        lblPassword = new javax.swing.JLabel();
+        lblUser = new javax.swing.JLabel();
+        pnButton = new javax.swing.JPanel();
+        btnLogin = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Đăng nhập");
+        setBackground(UIConstants.PANEL_BG);
+        setCursor(UIConstants.SHARED_CURSOR);
         setLocationByPlatform(true);
 
-        jLabel1.setText("Tên tài khoản:");
+        pnAll.setBackground(UIConstants.PANEL_BG);
+        pnAll.setBorder(UIConstants.PANEL_PADDING);
+        pnAll.setPreferredSize(new java.awt.Dimension(420, 250));
+        pnAll.setLayout(new java.awt.BorderLayout());
 
-        jLabel2.setText("Mật khẩu:");
+        lblTittle.setBackground(UIConstants.TITLE_COLOR_BG);
+        lblTittle.setFont(UIConstants.TITLE_FONT);
+        lblTittle.setForeground(UIConstants.TEXT_COLOR);
+        lblTittle.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTittle.setText("Đăng nhập");
+        lblTittle.setMaximumSize(new java.awt.Dimension(600, 40));
+        lblTittle.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblTittle.setOpaque(true);
+        lblTittle.setPreferredSize(new java.awt.Dimension(600, 40));
+        pnAll.add(lblTittle, java.awt.BorderLayout.NORTH);
 
-        txtUserName.setToolTipText("Mật khẩu");
-        txtUserName.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                txtUserNameFocusGained(evt);
-            }
-            public void focusLost(java.awt.event.FocusEvent evt) {
-                txtUserNameFocusLost(evt);
-            }
-        });
+        pnContent.setBackground(UIConstants.PANEL_BG);
+        pnContent.setFont(UIConstants.DEFAULT_FONT);
+        pnContent.setLayout(new java.awt.GridBagLayout());
 
-        btnLogin.setBackground(new java.awt.Color(0, 204, 255));
-        btnLogin.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
-        btnLogin.setForeground(new java.awt.Color(255, 255, 255));
-        btnLogin.setText("Đăng nhập");
-        btnLogin.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                btnLoginActionPerformed(evt);
-            }
-        });
-
-        jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(0, 204, 255));
-        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel4.setText("Đăng nhập");
-
+        txtPassword.setFont(UIConstants.DEFAULT_FONT);
         txtPassword.setToolTipText("");
+        txtPassword.setMaximumSize(new java.awt.Dimension(70, 30));
+        txtPassword.setMinimumSize(new java.awt.Dimension(0, 0));
+        txtPassword.setPreferredSize(new java.awt.Dimension(70, 30));
         txtPassword.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtPasswordFocusGained(evt);
@@ -75,52 +77,89 @@ public class LoginView extends javax.swing.JFrame {
                 txtPasswordFocusLost(evt);
             }
         });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.ipadx = 100;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnContent.add(txtPassword, gridBagConstraints);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(145, 145, 145)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 234, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
-                                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 93, Short.MAX_VALUE)
-                                    .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addGap(60, 60, 60)
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(txtUserName, javax.swing.GroupLayout.DEFAULT_SIZE, 222, Short.MAX_VALUE)
-                                    .addComponent(txtPassword)))))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(229, 229, 229)
-                        .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(254, 254, 254)
-                        .addComponent(btnLogin)))
-                .addContainerGap(102, Short.MAX_VALUE))
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(27, 27, 27)
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 39, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(28, 28, 28)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel1)
-                    .addComponent(txtUserName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(22, 22, 22)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel2)
-                    .addComponent(txtPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(52, 52, 52)
-                .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 37, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(35, 35, 35)
-                .addComponent(jLabel3)
-                .addContainerGap(80, Short.MAX_VALUE))
-        );
+        txtUserName.setFont(UIConstants.DEFAULT_FONT);
+        txtUserName.setForeground(UIConstants.TEXT_COLOR);
+        txtUserName.setToolTipText("Mật khẩu");
+        txtUserName.setMaximumSize(new java.awt.Dimension(70, 30));
+        txtUserName.setMinimumSize(new java.awt.Dimension(0, 0));
+        txtUserName.setPreferredSize(new java.awt.Dimension(70, 30));
+        txtUserName.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtUserNameFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtUserNameFocusLost(evt);
+            }
+        });
+        txtUserName.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                txtUserNameActionPerformed(evt);
+            }
+        });
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 1;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.ipadx = 100;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnContent.add(txtUserName, gridBagConstraints);
+
+        lblPassword.setFont(UIConstants.DEFAULT_FONT);
+        lblPassword.setForeground(UIConstants.TEXT_COLOR);
+        lblPassword.setText("Password:");
+        lblPassword.setMaximumSize(new java.awt.Dimension(70, 30));
+        lblPassword.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblPassword.setPreferredSize(new java.awt.Dimension(70, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 1;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnContent.add(lblPassword, gridBagConstraints);
+
+        lblUser.setFont(UIConstants.DEFAULT_FONT);
+        lblUser.setForeground(UIConstants.TEXT_COLOR);
+        lblUser.setText("User:");
+        lblUser.setMaximumSize(new java.awt.Dimension(70, 30));
+        lblUser.setMinimumSize(new java.awt.Dimension(0, 0));
+        lblUser.setPreferredSize(new java.awt.Dimension(70, 30));
+        gridBagConstraints = new java.awt.GridBagConstraints();
+        gridBagConstraints.gridx = 0;
+        gridBagConstraints.gridy = 0;
+        gridBagConstraints.anchor = java.awt.GridBagConstraints.NORTHWEST;
+        gridBagConstraints.insets = new java.awt.Insets(5, 5, 5, 5);
+        pnContent.add(lblUser, gridBagConstraints);
+
+        pnAll.add(pnContent, java.awt.BorderLayout.CENTER);
+
+        pnButton.setBackground(UIConstants.PANEL_BG);
+
+        btnLogin.setBackground(UIConstants.BUTTON_COLOR_BG);
+        btnLogin.setFont(UIConstants.DEFAULT_FONT);
+        btnLogin.setForeground(UIConstants.TEXT_COLOR);
+        btnLogin.setText("Login");
+        btnLogin.setFocusPainted(false);
+        btnLogin.setMaximumSize(new java.awt.Dimension(100, 35));
+        btnLogin.setMinimumSize(new java.awt.Dimension(0, 0));
+        btnLogin.setPreferredSize(UIConstants.BUTTON_SIZE);
+        btnLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLoginActionPerformed(evt);
+            }
+        });
+        pnButton.add(btnLogin);
+
+        pnAll.add(pnButton, java.awt.BorderLayout.SOUTH);
+
+        getContentPane().add(pnAll, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -172,6 +211,10 @@ public class LoginView extends javax.swing.JFrame {
 
     }//GEN-LAST:event_btnLoginActionPerformed
 
+    private void txtUserNameActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUserNameActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUserNameActionPerformed
+
 //    public static void main(String args[]) {
 //        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
 //        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
@@ -203,10 +246,12 @@ public class LoginView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogin;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel lblPassword;
+    private javax.swing.JLabel lblTittle;
+    private javax.swing.JLabel lblUser;
+    private javax.swing.JPanel pnAll;
+    private javax.swing.JPanel pnButton;
+    private javax.swing.JPanel pnContent;
     private javax.swing.JPasswordField txtPassword;
     private javax.swing.JTextField txtUserName;
     // End of variables declaration//GEN-END:variables

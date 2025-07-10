@@ -31,6 +31,7 @@ public class ProductView extends JPanel {
     public ProductView() {
         setLayout(new BorderLayout(10, 10));
         setBorder(UIConstants.PANEL_PADDING);
+        setBackground(UIConstants.PANEL_BG);
 
         // Tiêu đề
         add(createTitleLabel(), BorderLayout.NORTH);
@@ -52,7 +53,7 @@ public class ProductView extends JPanel {
     private JPanel createContentPanel() {
         JPanel pnContents = new JPanel(new BorderLayout(10, 10));
         pnContents.setBorder(UIConstants.PANEL_PADDING);
-
+        pnContents.setBackground(UIConstants.PANEL_BG);
         pnContents.add(createSearchPanel(), BorderLayout.NORTH);
         pnContents.add(createTableScrollPane(), BorderLayout.CENTER);
         pnContents.add(createButtonPanel(), BorderLayout.EAST);
@@ -62,7 +63,7 @@ public class ProductView extends JPanel {
 
     private JPanel createSearchPanel() {
         JPanel pnButton = new JPanel();
-
+        pnButton.setBackground(UIConstants.PANEL_BG);
         txtTimKiem = new JTextField("Nhập tên sản phẩm...");
         txtTimKiem.setFont(UIConstants.DEFAULT_FONT);
         txtTimKiem.setPreferredSize(UIConstants.TEXTFIELD_SIZE);
@@ -86,7 +87,7 @@ public class ProductView extends JPanel {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(UIConstants.PANEL_PADDING);
-
+        panel.setBackground(UIConstants.PANEL_BG);
         btnThem = new JButton("Thêm");
         btnSua = new JButton("Sửa");
         btnXoa = new JButton("Xóa");
@@ -117,8 +118,8 @@ public class ProductView extends JPanel {
         card.setPreferredSize(new Dimension(160, 260));
         card.setMaximumSize(new Dimension(160, 260));
         card.setMinimumSize(new Dimension(160, 260));
-        card.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        card.setBackground(Color.WHITE); // thêm nền trắng nếu cần
+        card.setBorder(UIConstants.PANEL_PADDING);
+        card.setBackground(Color.WHITE);
 
         // Hình ảnh
         JLabel lblImage = new JLabel();
@@ -143,12 +144,21 @@ public class ProductView extends JPanel {
         lblSalePrice.setForeground(Color.RED);
         lblSalePrice.setHorizontalAlignment(SwingConstants.CENTER);
 
+        //Trạng thái
+        String statusText = (info.getStatus() == 0) ? "Đang bán" : "Ngừng bán";
+        JLabel lblStatus = new JLabel(statusText);
+        lblStatus.setAlignmentX(Component.CENTER_ALIGNMENT);
+        lblStatus.setFont(UIConstants.DEFAULT_FONT);
+        lblStatus.setForeground(Color.BLACK);
+        lblStatus.setHorizontalAlignment(SwingConstants.CENTER);
+
         // Thêm các thành phần
         card.add(Box.createVerticalStrut(5));
         card.add(lblImage);
         card.add(Box.createVerticalStrut(10));
         card.add(lblName);
         card.add(lblSalePrice);
+        card.add(lblStatus);
         card.add(Box.createVerticalStrut(10));
 
         card.addMouseListener(new MouseAdapter() {

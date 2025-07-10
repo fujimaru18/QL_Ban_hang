@@ -1,7 +1,6 @@
 package App;
 
 import View.LoginView;
-import View.Menu;
 
 public class MainApp {
 

@@ -16,6 +16,7 @@ public class CategoryView extends JPanel {
     public CategoryView() {
         setLayout(new BorderLayout(10, 10));
         setBorder(UIConstants.PANEL_PADDING);
+        setBackground(UIConstants.PANEL_BG);
 
         // Tiêu đề
         add(createTitleLabel(), BorderLayout.NORTH);
@@ -30,24 +31,24 @@ public class CategoryView extends JPanel {
         lblTitle.setOpaque(true);
         lblTitle.setBackground(UIConstants.TITLE_COLOR_BG);
         lblTitle.setForeground(UIConstants.TEXT_COLOR);
-        lblTitle.setPreferredSize(new Dimension(600, 40));
+        lblTitle.setPreferredSize(new Dimension(842, 40));
         return lblTitle;
     }
 
     private JPanel createContentPanel() {
         JPanel pnContents = new JPanel(new BorderLayout(10, 10));
         pnContents.setBorder(UIConstants.PANEL_PADDING);
-
+        pnContents.setBackground(UIConstants.PANEL_BG);
         pnContents.add(createSearchPanel(), BorderLayout.NORTH);
         pnContents.add(createTableScrollPane(), BorderLayout.CENTER);
         pnContents.add(createButtonPanel(), BorderLayout.EAST);
-
+        
         return pnContents;
     }
 
     private JPanel createSearchPanel() {
         JPanel pnSearch = new JPanel();
-
+        pnSearch.setBackground(UIConstants.PANEL_BG);
         txtTimKiem = new JTextField("Nhập tên danh mục...");
         txtTimKiem.setFont(UIConstants.DEFAULT_FONT);
         txtTimKiem.setPreferredSize(UIConstants.TEXTFIELD_SIZE);
@@ -64,8 +65,8 @@ public class CategoryView extends JPanel {
     private JScrollPane createTableScrollPane() {
         String[] columns = {"Tên Danh Mục", "Mô Tả"};
         tableModel = new DefaultTableModel(columns,0);
-
         tblDanhMuc = new JTable(tableModel) {
+            @Override
             public boolean isCellEditable(int row, int column) {
                 return false;
             }
@@ -79,7 +80,7 @@ public class CategoryView extends JPanel {
 
         JScrollPane scrollPane = new JScrollPane(tblDanhMuc);
         scrollPane.setMaximumSize(new Dimension(600, 100));
-
+        scrollPane.setBackground(UIConstants.PANEL_BG);
         return scrollPane;
     }
 
@@ -87,7 +88,7 @@ public class CategoryView extends JPanel {
         JPanel panel = new JPanel();
         panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
         panel.setBorder(UIConstants.PANEL_PADDING);
-
+        panel.setBackground(UIConstants.PANEL_BG);
         btnThem = new JButton("Thêm");
         btnSua = new JButton("Sửa");
         btnXoa = new JButton("Xóa");
